@@ -1,0 +1,49 @@
+id,text,lang,overall,price,quality,delivery,service
+dev-001,Belə keyfiyyətə bu məbləğ çox sərfəlidir,az,positive,positive,,,
+dev-002,"Qapaq bərk oturur, material da xoşuma gəldi",az,positive,,positive,,
+dev-003,Bağlamanı söz verdikləri saatda təhvil aldım,az,positive,,,positive,
+dev-004,Operator ünvanı bir zənglə düzəltdi,az,positive,,,,positive
+dev-005,Qaimədə yekun məbləğ 38 AZN göstərilib,az,neutral,neutral,,,
+dev-006,Qab şüşədəndir və çəkisi 300 qramdır,az,neutral,,neutral,,
+dev-007,Təhvil məntəqəsi metro stansiyasının yanındadır,az,neutral,,,neutral,
+dev-008,Operator sifariş nömrəsini soruşdu,az,neutral,,,,neutral
+dev-009,Kassada məbləğ əsassız yerə ikiqat oldu,az,negative,negative,,,
+dev-010,Düymə ilk basanda ilişib qaldı,az,negative,,negative,,
+dev-011,"Çox sağ olun, bağlama cəmi iyirmi günə çatdı!",az,negative,,,negative,
+dev-012,Operator sözümü kəsib telefonu bağladı,az,negative,,,,negative
+dev-013,"Məbləğ münasibdir, ancaq tikişlər sökülür",az,mixed,positive,negative,,
+dev-014,"Kuryer tez gəldi, dəstək mesajıma isə baxmadı",az,mixed,,,positive,negative
+dev-015,"Qapaq yaxşı oturur, amma sap boşalır",az,mixed,,mixed,,
+dev-016,"Dəstək nəzakətli idi, lakin göndəriş bir həftə yolda qaldı",az,mixed,,,negative,positive
+dev-017,For this amount I got a real bargain,en,positive,positive,,,
+dev-018,The hinges are solid and the finish is lovely,en,positive,,positive,,
+dev-019,My parcel turned up a day ahead of schedule,en,positive,,,positive,
+dev-020,The agent corrected my address in one call,en,positive,,,,positive
+dev-021,The checkout total was twenty-nine dollars,en,neutral,neutral,,,
+dev-022,The container is glass and weighs 300 grams,en,neutral,,neutral,,
+dev-023,The pickup point is next to the station,en,neutral,,,neutral,
+dev-024,The agent asked for the order number,en,neutral,,,,neutral
+dev-025,They doubled the amount at checkout without a reason,en,negative,negative,,,
+dev-026,The latch jammed the first time I closed it,en,negative,,negative,,
+dev-027,"Wonderful delivery, only twenty days behind schedule!",en,negative,,,negative,
+dev-028,The agent cut me off and hung up,en,negative,,,,negative
+dev-029,"The total was reasonable, although the lining is fraying",en,mixed,positive,negative,,
+dev-030,"The parcel came early, yet the agent never called back",en,mixed,,,positive,negative
+dev-031,"The latch is solid, but the handle wobbles",en,mixed,,mixed,,
+dev-032,"Helpful staff, though the shipment sat in transit for a week",en,mixed,,,negative,positive
+dev-033,За такую сумму покупка очень выгодная,ru,positive,positive,,,
+dev-034,"Крышка плотно садится, покрытие приятное",ru,positive,,positive,,
+dev-035,Привезли посылку на день раньше срока,ru,positive,,,positive,
+dev-036,Оператор исправил адрес за один звонок,ru,positive,,,,positive
+dev-037,Итоговая сумма в квитанции составляет 840 рублей,ru,neutral,neutral,,,
+dev-038,"Корпус стеклянный, вес 300 граммов",ru,neutral,,neutral,,
+dev-039,Пункт выдачи находится у метро,ru,neutral,,,neutral,
+dev-040,Оператор спросил номер заказа,ru,neutral,,,,neutral
+dev-041,На кассе без причины удвоили сумму,ru,negative,negative,,,
+dev-042,Защёлку заклинило при первом закрытии,ru,negative,,negative,,
+dev-043,"Прекрасная доставка, опоздали всего на двадцать дней!",ru,negative,,,negative,
+dev-044,Оператор меня перебил и бросил трубку,ru,negative,,,,negative
+dev-045,"Сумма небольшая, зато подкладка уже расползается",ru,mixed,positive,negative,,
+dev-046,"Посылка пришла раньше срока, но оператор не перезвонил",ru,mixed,,,positive,negative
+dev-047,"Защёлка крепкая, но ручка шатается",ru,mixed,,mixed,,
+dev-048,"Сотрудник помог, хотя отправление шло целую неделю",ru,mixed,,,negative,positive

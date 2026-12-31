@@ -1,0 +1,501 @@
+id,text,lang
+demo-001,1 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-002,Order 2 was overpriced.,en
+demo-003,Заказ 3 прибыл вчера.,ru
+demo-004,"4 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-005,The courier was right on time for order 5.,en
+demo-006,Заказ 6 вышел слишком дорогим.,ru
+demo-007,7 nömrəli sifariş dünən gəldi.,az
+demo-008,"The item in order 8 is excellent, but support ignored me.",en
+demo-009,Курьер доставил заказ 9 точно по графику.,ru
+demo-010,10 nömrəli sifarişin qiyməti bahadır.,az
+demo-011,Order 11 arrived yesterday.,en
+demo-012,"Товар из заказа 12 хороший, но служба поддержки молчит.",ru
+demo-013,13 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-014,Order 14 was overpriced.,en
+demo-015,Заказ 15 прибыл вчера.,ru
+demo-016,"16 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-017,The courier was right on time for order 17.,en
+demo-018,Заказ 18 вышел слишком дорогим.,ru
+demo-019,19 nömrəli sifariş dünən gəldi.,az
+demo-020,"The item in order 20 is excellent, but support ignored me.",en
+demo-021,Курьер доставил заказ 21 точно по графику.,ru
+demo-022,22 nömrəli sifarişin qiyməti bahadır.,az
+demo-023,Order 23 arrived yesterday.,en
+demo-024,"Товар из заказа 24 хороший, но служба поддержки молчит.",ru
+demo-025,25 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-026,Order 26 was overpriced.,en
+demo-027,Заказ 27 прибыл вчера.,ru
+demo-028,"28 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-029,The courier was right on time for order 29.,en
+demo-030,Заказ 30 вышел слишком дорогим.,ru
+demo-031,31 nömrəli sifariş dünən gəldi.,az
+demo-032,"The item in order 32 is excellent, but support ignored me.",en
+demo-033,Курьер доставил заказ 33 точно по графику.,ru
+demo-034,34 nömrəli sifarişin qiyməti bahadır.,az
+demo-035,Order 35 arrived yesterday.,en
+demo-036,"Товар из заказа 36 хороший, но служба поддержки молчит.",ru
+demo-037,37 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-038,Order 38 was overpriced.,en
+demo-039,Заказ 39 прибыл вчера.,ru
+demo-040,"40 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-041,The courier was right on time for order 41.,en
+demo-042,Заказ 42 вышел слишком дорогим.,ru
+demo-043,43 nömrəli sifariş dünən gəldi.,az
+demo-044,"The item in order 44 is excellent, but support ignored me.",en
+demo-045,Курьер доставил заказ 45 точно по графику.,ru
+demo-046,46 nömrəli sifarişin qiyməti bahadır.,az
+demo-047,Order 47 arrived yesterday.,en
+demo-048,"Товар из заказа 48 хороший, но служба поддержки молчит.",ru
+demo-049,49 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-050,Order 50 was overpriced.,en
+demo-051,Заказ 51 прибыл вчера.,ru
+demo-052,"52 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-053,The courier was right on time for order 53.,en
+demo-054,Заказ 54 вышел слишком дорогим.,ru
+demo-055,55 nömrəli sifariş dünən gəldi.,az
+demo-056,"The item in order 56 is excellent, but support ignored me.",en
+demo-057,Курьер доставил заказ 57 точно по графику.,ru
+demo-058,58 nömrəli sifarişin qiyməti bahadır.,az
+demo-059,Order 59 arrived yesterday.,en
+demo-060,"Товар из заказа 60 хороший, но служба поддержки молчит.",ru
+demo-061,61 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-062,Order 62 was overpriced.,en
+demo-063,Заказ 63 прибыл вчера.,ru
+demo-064,"64 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-065,The courier was right on time for order 65.,en
+demo-066,Заказ 66 вышел слишком дорогим.,ru
+demo-067,67 nömrəli sifariş dünən gəldi.,az
+demo-068,"The item in order 68 is excellent, but support ignored me.",en
+demo-069,Курьер доставил заказ 69 точно по графику.,ru
+demo-070,70 nömrəli sifarişin qiyməti bahadır.,az
+demo-071,Order 71 arrived yesterday.,en
+demo-072,"Товар из заказа 72 хороший, но служба поддержки молчит.",ru
+demo-073,73 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-074,Order 74 was overpriced.,en
+demo-075,Заказ 75 прибыл вчера.,ru
+demo-076,"76 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-077,The courier was right on time for order 77.,en
+demo-078,Заказ 78 вышел слишком дорогим.,ru
+demo-079,79 nömrəli sifariş dünən gəldi.,az
+demo-080,"The item in order 80 is excellent, but support ignored me.",en
+demo-081,Курьер доставил заказ 81 точно по графику.,ru
+demo-082,82 nömrəli sifarişin qiyməti bahadır.,az
+demo-083,Order 83 arrived yesterday.,en
+demo-084,"Товар из заказа 84 хороший, но служба поддержки молчит.",ru
+demo-085,85 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-086,Order 86 was overpriced.,en
+demo-087,Заказ 87 прибыл вчера.,ru
+demo-088,"88 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-089,The courier was right on time for order 89.,en
+demo-090,Заказ 90 вышел слишком дорогим.,ru
+demo-091,91 nömrəli sifariş dünən gəldi.,az
+demo-092,"The item in order 92 is excellent, but support ignored me.",en
+demo-093,Курьер доставил заказ 93 точно по графику.,ru
+demo-094,94 nömrəli sifarişin qiyməti bahadır.,az
+demo-095,Order 95 arrived yesterday.,en
+demo-096,"Товар из заказа 96 хороший, но служба поддержки молчит.",ru
+demo-097,97 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-098,Order 98 was overpriced.,en
+demo-099,Заказ 99 прибыл вчера.,ru
+demo-100,"100 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-101,The courier was right on time for order 101.,en
+demo-102,Заказ 102 вышел слишком дорогим.,ru
+demo-103,103 nömrəli sifariş dünən gəldi.,az
+demo-104,"The item in order 104 is excellent, but support ignored me.",en
+demo-105,Курьер доставил заказ 105 точно по графику.,ru
+demo-106,106 nömrəli sifarişin qiyməti bahadır.,az
+demo-107,Order 107 arrived yesterday.,en
+demo-108,"Товар из заказа 108 хороший, но служба поддержки молчит.",ru
+demo-109,109 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-110,Order 110 was overpriced.,en
+demo-111,Заказ 111 прибыл вчера.,ru
+demo-112,"112 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-113,The courier was right on time for order 113.,en
+demo-114,Заказ 114 вышел слишком дорогим.,ru
+demo-115,115 nömrəli sifariş dünən gəldi.,az
+demo-116,"The item in order 116 is excellent, but support ignored me.",en
+demo-117,Курьер доставил заказ 117 точно по графику.,ru
+demo-118,118 nömrəli sifarişin qiyməti bahadır.,az
+demo-119,Order 119 arrived yesterday.,en
+demo-120,"Товар из заказа 120 хороший, но служба поддержки молчит.",ru
+demo-121,121 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-122,Order 122 was overpriced.,en
+demo-123,Заказ 123 прибыл вчера.,ru
+demo-124,"124 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-125,The courier was right on time for order 125.,en
+demo-126,Заказ 126 вышел слишком дорогим.,ru
+demo-127,127 nömrəli sifariş dünən gəldi.,az
+demo-128,"The item in order 128 is excellent, but support ignored me.",en
+demo-129,Курьер доставил заказ 129 точно по графику.,ru
+demo-130,130 nömrəli sifarişin qiyməti bahadır.,az
+demo-131,Order 131 arrived yesterday.,en
+demo-132,"Товар из заказа 132 хороший, но служба поддержки молчит.",ru
+demo-133,133 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-134,Order 134 was overpriced.,en
+demo-135,Заказ 135 прибыл вчера.,ru
+demo-136,"136 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-137,The courier was right on time for order 137.,en
+demo-138,Заказ 138 вышел слишком дорогим.,ru
+demo-139,139 nömrəli sifariş dünən gəldi.,az
+demo-140,"The item in order 140 is excellent, but support ignored me.",en
+demo-141,Курьер доставил заказ 141 точно по графику.,ru
+demo-142,142 nömrəli sifarişin qiyməti bahadır.,az
+demo-143,Order 143 arrived yesterday.,en
+demo-144,"Товар из заказа 144 хороший, но служба поддержки молчит.",ru
+demo-145,145 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-146,Order 146 was overpriced.,en
+demo-147,Заказ 147 прибыл вчера.,ru
+demo-148,"148 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-149,The courier was right on time for order 149.,en
+demo-150,Заказ 150 вышел слишком дорогим.,ru
+demo-151,151 nömrəli sifariş dünən gəldi.,az
+demo-152,"The item in order 152 is excellent, but support ignored me.",en
+demo-153,Курьер доставил заказ 153 точно по графику.,ru
+demo-154,154 nömrəli sifarişin qiyməti bahadır.,az
+demo-155,Order 155 arrived yesterday.,en
+demo-156,"Товар из заказа 156 хороший, но служба поддержки молчит.",ru
+demo-157,157 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-158,Order 158 was overpriced.,en
+demo-159,Заказ 159 прибыл вчера.,ru
+demo-160,"160 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-161,The courier was right on time for order 161.,en
+demo-162,Заказ 162 вышел слишком дорогим.,ru
+demo-163,163 nömrəli sifariş dünən gəldi.,az
+demo-164,"The item in order 164 is excellent, but support ignored me.",en
+demo-165,Курьер доставил заказ 165 точно по графику.,ru
+demo-166,166 nömrəli sifarişin qiyməti bahadır.,az
+demo-167,Order 167 arrived yesterday.,en
+demo-168,"Товар из заказа 168 хороший, но служба поддержки молчит.",ru
+demo-169,169 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-170,Order 170 was overpriced.,en
+demo-171,Заказ 171 прибыл вчера.,ru
+demo-172,"172 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-173,The courier was right on time for order 173.,en
+demo-174,Заказ 174 вышел слишком дорогим.,ru
+demo-175,175 nömrəli sifariş dünən gəldi.,az
+demo-176,"The item in order 176 is excellent, but support ignored me.",en
+demo-177,Курьер доставил заказ 177 точно по графику.,ru
+demo-178,178 nömrəli sifarişin qiyməti bahadır.,az
+demo-179,Order 179 arrived yesterday.,en
+demo-180,"Товар из заказа 180 хороший, но служба поддержки молчит.",ru
+demo-181,181 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-182,Order 182 was overpriced.,en
+demo-183,Заказ 183 прибыл вчера.,ru
+demo-184,"184 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-185,The courier was right on time for order 185.,en
+demo-186,Заказ 186 вышел слишком дорогим.,ru
+demo-187,187 nömrəli sifariş dünən gəldi.,az
+demo-188,"The item in order 188 is excellent, but support ignored me.",en
+demo-189,Курьер доставил заказ 189 точно по графику.,ru
+demo-190,190 nömrəli sifarişin qiyməti bahadır.,az
+demo-191,Order 191 arrived yesterday.,en
+demo-192,"Товар из заказа 192 хороший, но служба поддержки молчит.",ru
+demo-193,193 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-194,Order 194 was overpriced.,en
+demo-195,Заказ 195 прибыл вчера.,ru
+demo-196,"196 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-197,The courier was right on time for order 197.,en
+demo-198,Заказ 198 вышел слишком дорогим.,ru
+demo-199,199 nömrəli sifariş dünən gəldi.,az
+demo-200,"The item in order 200 is excellent, but support ignored me.",en
+demo-201,Курьер доставил заказ 201 точно по графику.,ru
+demo-202,202 nömrəli sifarişin qiyməti bahadır.,az
+demo-203,Order 203 arrived yesterday.,en
+demo-204,"Товар из заказа 204 хороший, но служба поддержки молчит.",ru
+demo-205,205 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-206,Order 206 was overpriced.,en
+demo-207,Заказ 207 прибыл вчера.,ru
+demo-208,"208 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-209,The courier was right on time for order 209.,en
+demo-210,Заказ 210 вышел слишком дорогим.,ru
+demo-211,211 nömrəli sifariş dünən gəldi.,az
+demo-212,"The item in order 212 is excellent, but support ignored me.",en
+demo-213,Курьер доставил заказ 213 точно по графику.,ru
+demo-214,214 nömrəli sifarişin qiyməti bahadır.,az
+demo-215,Order 215 arrived yesterday.,en
+demo-216,"Товар из заказа 216 хороший, но служба поддержки молчит.",ru
+demo-217,217 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-218,Order 218 was overpriced.,en
+demo-219,Заказ 219 прибыл вчера.,ru
+demo-220,"220 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-221,The courier was right on time for order 221.,en
+demo-222,Заказ 222 вышел слишком дорогим.,ru
+demo-223,223 nömrəli sifariş dünən gəldi.,az
+demo-224,"The item in order 224 is excellent, but support ignored me.",en
+demo-225,Курьер доставил заказ 225 точно по графику.,ru
+demo-226,226 nömrəli sifarişin qiyməti bahadır.,az
+demo-227,Order 227 arrived yesterday.,en
+demo-228,"Товар из заказа 228 хороший, но служба поддержки молчит.",ru
+demo-229,229 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-230,Order 230 was overpriced.,en
+demo-231,Заказ 231 прибыл вчера.,ru
+demo-232,"232 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-233,The courier was right on time for order 233.,en
+demo-234,Заказ 234 вышел слишком дорогим.,ru
+demo-235,235 nömrəli sifariş dünən gəldi.,az
+demo-236,"The item in order 236 is excellent, but support ignored me.",en
+demo-237,Курьер доставил заказ 237 точно по графику.,ru
+demo-238,238 nömrəli sifarişin qiyməti bahadır.,az
+demo-239,Order 239 arrived yesterday.,en
+demo-240,"Товар из заказа 240 хороший, но служба поддержки молчит.",ru
+demo-241,241 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-242,Order 242 was overpriced.,en
+demo-243,Заказ 243 прибыл вчера.,ru
+demo-244,"244 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-245,The courier was right on time for order 245.,en
+demo-246,Заказ 246 вышел слишком дорогим.,ru
+demo-247,247 nömrəli sifariş dünən gəldi.,az
+demo-248,"The item in order 248 is excellent, but support ignored me.",en
+demo-249,Курьер доставил заказ 249 точно по графику.,ru
+demo-250,250 nömrəli sifarişin qiyməti bahadır.,az
+demo-251,Order 251 arrived yesterday.,en
+demo-252,"Товар из заказа 252 хороший, но служба поддержки молчит.",ru
+demo-253,253 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-254,Order 254 was overpriced.,en
+demo-255,Заказ 255 прибыл вчера.,ru
+demo-256,"256 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-257,The courier was right on time for order 257.,en
+demo-258,Заказ 258 вышел слишком дорогим.,ru
+demo-259,259 nömrəli sifariş dünən gəldi.,az
+demo-260,"The item in order 260 is excellent, but support ignored me.",en
+demo-261,Курьер доставил заказ 261 точно по графику.,ru
+demo-262,262 nömrəli sifarişin qiyməti bahadır.,az
+demo-263,Order 263 arrived yesterday.,en
+demo-264,"Товар из заказа 264 хороший, но служба поддержки молчит.",ru
+demo-265,265 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-266,Order 266 was overpriced.,en
+demo-267,Заказ 267 прибыл вчера.,ru
+demo-268,"268 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-269,The courier was right on time for order 269.,en
+demo-270,Заказ 270 вышел слишком дорогим.,ru
+demo-271,271 nömrəli sifariş dünən gəldi.,az
+demo-272,"The item in order 272 is excellent, but support ignored me.",en
+demo-273,Курьер доставил заказ 273 точно по графику.,ru
+demo-274,274 nömrəli sifarişin qiyməti bahadır.,az
+demo-275,Order 275 arrived yesterday.,en
+demo-276,"Товар из заказа 276 хороший, но служба поддержки молчит.",ru
+demo-277,277 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-278,Order 278 was overpriced.,en
+demo-279,Заказ 279 прибыл вчера.,ru
+demo-280,"280 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-281,The courier was right on time for order 281.,en
+demo-282,Заказ 282 вышел слишком дорогим.,ru
+demo-283,283 nömrəli sifariş dünən gəldi.,az
+demo-284,"The item in order 284 is excellent, but support ignored me.",en
+demo-285,Курьер доставил заказ 285 точно по графику.,ru
+demo-286,286 nömrəli sifarişin qiyməti bahadır.,az
+demo-287,Order 287 arrived yesterday.,en
+demo-288,"Товар из заказа 288 хороший, но служба поддержки молчит.",ru
+demo-289,289 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-290,Order 290 was overpriced.,en
+demo-291,Заказ 291 прибыл вчера.,ru
+demo-292,"292 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-293,The courier was right on time for order 293.,en
+demo-294,Заказ 294 вышел слишком дорогим.,ru
+demo-295,295 nömrəli sifariş dünən gəldi.,az
+demo-296,"The item in order 296 is excellent, but support ignored me.",en
+demo-297,Курьер доставил заказ 297 точно по графику.,ru
+demo-298,298 nömrəli sifarişin qiyməti bahadır.,az
+demo-299,Order 299 arrived yesterday.,en
+demo-300,"Товар из заказа 300 хороший, но служба поддержки молчит.",ru
+demo-301,301 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-302,Order 302 was overpriced.,en
+demo-303,Заказ 303 прибыл вчера.,ru
+demo-304,"304 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-305,The courier was right on time for order 305.,en
+demo-306,Заказ 306 вышел слишком дорогим.,ru
+demo-307,307 nömrəli sifariş dünən gəldi.,az
+demo-308,"The item in order 308 is excellent, but support ignored me.",en
+demo-309,Курьер доставил заказ 309 точно по графику.,ru
+demo-310,310 nömrəli sifarişin qiyməti bahadır.,az
+demo-311,Order 311 arrived yesterday.,en
+demo-312,"Товар из заказа 312 хороший, но служба поддержки молчит.",ru
+demo-313,313 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-314,Order 314 was overpriced.,en
+demo-315,Заказ 315 прибыл вчера.,ru
+demo-316,"316 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-317,The courier was right on time for order 317.,en
+demo-318,Заказ 318 вышел слишком дорогим.,ru
+demo-319,319 nömrəli sifariş dünən gəldi.,az
+demo-320,"The item in order 320 is excellent, but support ignored me.",en
+demo-321,Курьер доставил заказ 321 точно по графику.,ru
+demo-322,322 nömrəli sifarişin qiyməti bahadır.,az
+demo-323,Order 323 arrived yesterday.,en
+demo-324,"Товар из заказа 324 хороший, но служба поддержки молчит.",ru
+demo-325,325 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-326,Order 326 was overpriced.,en
+demo-327,Заказ 327 прибыл вчера.,ru
+demo-328,"328 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-329,The courier was right on time for order 329.,en
+demo-330,Заказ 330 вышел слишком дорогим.,ru
+demo-331,331 nömrəli sifariş dünən gəldi.,az
+demo-332,"The item in order 332 is excellent, but support ignored me.",en
+demo-333,Курьер доставил заказ 333 точно по графику.,ru
+demo-334,334 nömrəli sifarişin qiyməti bahadır.,az
+demo-335,Order 335 arrived yesterday.,en
+demo-336,"Товар из заказа 336 хороший, но служба поддержки молчит.",ru
+demo-337,337 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-338,Order 338 was overpriced.,en
+demo-339,Заказ 339 прибыл вчера.,ru
+demo-340,"340 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-341,The courier was right on time for order 341.,en
+demo-342,Заказ 342 вышел слишком дорогим.,ru
+demo-343,343 nömrəli sifariş dünən gəldi.,az
+demo-344,"The item in order 344 is excellent, but support ignored me.",en
+demo-345,Курьер доставил заказ 345 точно по графику.,ru
+demo-346,346 nömrəli sifarişin qiyməti bahadır.,az
+demo-347,Order 347 arrived yesterday.,en
+demo-348,"Товар из заказа 348 хороший, но служба поддержки молчит.",ru
+demo-349,349 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-350,Order 350 was overpriced.,en
+demo-351,Заказ 351 прибыл вчера.,ru
+demo-352,"352 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-353,The courier was right on time for order 353.,en
+demo-354,Заказ 354 вышел слишком дорогим.,ru
+demo-355,355 nömrəli sifariş dünən gəldi.,az
+demo-356,"The item in order 356 is excellent, but support ignored me.",en
+demo-357,Курьер доставил заказ 357 точно по графику.,ru
+demo-358,358 nömrəli sifarişin qiyməti bahadır.,az
+demo-359,Order 359 arrived yesterday.,en
+demo-360,"Товар из заказа 360 хороший, но служба поддержки молчит.",ru
+demo-361,361 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-362,Order 362 was overpriced.,en
+demo-363,Заказ 363 прибыл вчера.,ru
+demo-364,"364 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-365,The courier was right on time for order 365.,en
+demo-366,Заказ 366 вышел слишком дорогим.,ru
+demo-367,367 nömrəli sifariş dünən gəldi.,az
+demo-368,"The item in order 368 is excellent, but support ignored me.",en
+demo-369,Курьер доставил заказ 369 точно по графику.,ru
+demo-370,370 nömrəli sifarişin qiyməti bahadır.,az
+demo-371,Order 371 arrived yesterday.,en
+demo-372,"Товар из заказа 372 хороший, но служба поддержки молчит.",ru
+demo-373,373 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-374,Order 374 was overpriced.,en
+demo-375,Заказ 375 прибыл вчера.,ru
+demo-376,"376 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-377,The courier was right on time for order 377.,en
+demo-378,Заказ 378 вышел слишком дорогим.,ru
+demo-379,379 nömrəli sifariş dünən gəldi.,az
+demo-380,"The item in order 380 is excellent, but support ignored me.",en
+demo-381,Курьер доставил заказ 381 точно по графику.,ru
+demo-382,382 nömrəli sifarişin qiyməti bahadır.,az
+demo-383,Order 383 arrived yesterday.,en
+demo-384,"Товар из заказа 384 хороший, но служба поддержки молчит.",ru
+demo-385,385 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-386,Order 386 was overpriced.,en
+demo-387,Заказ 387 прибыл вчера.,ru
+demo-388,"388 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-389,The courier was right on time for order 389.,en
+demo-390,Заказ 390 вышел слишком дорогим.,ru
+demo-391,391 nömrəli sifariş dünən gəldi.,az
+demo-392,"The item in order 392 is excellent, but support ignored me.",en
+demo-393,Курьер доставил заказ 393 точно по графику.,ru
+demo-394,394 nömrəli sifarişin qiyməti bahadır.,az
+demo-395,Order 395 arrived yesterday.,en
+demo-396,"Товар из заказа 396 хороший, но служба поддержки молчит.",ru
+demo-397,397 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-398,Order 398 was overpriced.,en
+demo-399,Заказ 399 прибыл вчера.,ru
+demo-400,"400 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-401,The courier was right on time for order 401.,en
+demo-402,Заказ 402 вышел слишком дорогим.,ru
+demo-403,403 nömrəli sifariş dünən gəldi.,az
+demo-404,"The item in order 404 is excellent, but support ignored me.",en
+demo-405,Курьер доставил заказ 405 точно по графику.,ru
+demo-406,406 nömrəli sifarişin qiyməti bahadır.,az
+demo-407,Order 407 arrived yesterday.,en
+demo-408,"Товар из заказа 408 хороший, но служба поддержки молчит.",ru
+demo-409,409 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-410,Order 410 was overpriced.,en
+demo-411,Заказ 411 прибыл вчера.,ru
+demo-412,"412 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-413,The courier was right on time for order 413.,en
+demo-414,Заказ 414 вышел слишком дорогим.,ru
+demo-415,415 nömrəli sifariş dünən gəldi.,az
+demo-416,"The item in order 416 is excellent, but support ignored me.",en
+demo-417,Курьер доставил заказ 417 точно по графику.,ru
+demo-418,418 nömrəli sifarişin qiyməti bahadır.,az
+demo-419,Order 419 arrived yesterday.,en
+demo-420,"Товар из заказа 420 хороший, но служба поддержки молчит.",ru
+demo-421,421 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-422,Order 422 was overpriced.,en
+demo-423,Заказ 423 прибыл вчера.,ru
+demo-424,"424 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-425,The courier was right on time for order 425.,en
+demo-426,Заказ 426 вышел слишком дорогим.,ru
+demo-427,427 nömrəli sifariş dünən gəldi.,az
+demo-428,"The item in order 428 is excellent, but support ignored me.",en
+demo-429,Курьер доставил заказ 429 точно по графику.,ru
+demo-430,430 nömrəli sifarişin qiyməti bahadır.,az
+demo-431,Order 431 arrived yesterday.,en
+demo-432,"Товар из заказа 432 хороший, но служба поддержки молчит.",ru
+demo-433,433 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-434,Order 434 was overpriced.,en
+demo-435,Заказ 435 прибыл вчера.,ru
+demo-436,"436 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-437,The courier was right on time for order 437.,en
+demo-438,Заказ 438 вышел слишком дорогим.,ru
+demo-439,439 nömrəli sifariş dünən gəldi.,az
+demo-440,"The item in order 440 is excellent, but support ignored me.",en
+demo-441,Курьер доставил заказ 441 точно по графику.,ru
+demo-442,442 nömrəli sifarişin qiyməti bahadır.,az
+demo-443,Order 443 arrived yesterday.,en
+demo-444,"Товар из заказа 444 хороший, но служба поддержки молчит.",ru
+demo-445,445 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-446,Order 446 was overpriced.,en
+demo-447,Заказ 447 прибыл вчера.,ru
+demo-448,"448 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-449,The courier was right on time for order 449.,en
+demo-450,Заказ 450 вышел слишком дорогим.,ru
+demo-451,451 nömrəli sifariş dünən gəldi.,az
+demo-452,"The item in order 452 is excellent, but support ignored me.",en
+demo-453,Курьер доставил заказ 453 точно по графику.,ru
+demo-454,454 nömrəli sifarişin qiyməti bahadır.,az
+demo-455,Order 455 arrived yesterday.,en
+demo-456,"Товар из заказа 456 хороший, но служба поддержки молчит.",ru
+demo-457,457 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-458,Order 458 was overpriced.,en
+demo-459,Заказ 459 прибыл вчера.,ru
+demo-460,"460 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-461,The courier was right on time for order 461.,en
+demo-462,Заказ 462 вышел слишком дорогим.,ru
+demo-463,463 nömrəli sifariş dünən gəldi.,az
+demo-464,"The item in order 464 is excellent, but support ignored me.",en
+demo-465,Курьер доставил заказ 465 точно по графику.,ru
+demo-466,466 nömrəli sifarişin qiyməti bahadır.,az
+demo-467,Order 467 arrived yesterday.,en
+demo-468,"Товар из заказа 468 хороший, но служба поддержки молчит.",ru
+demo-469,469 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-470,Order 470 was overpriced.,en
+demo-471,Заказ 471 прибыл вчера.,ru
+demo-472,"472 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-473,The courier was right on time for order 473.,en
+demo-474,Заказ 474 вышел слишком дорогим.,ru
+demo-475,475 nömrəli sifariş dünən gəldi.,az
+demo-476,"The item in order 476 is excellent, but support ignored me.",en
+demo-477,Курьер доставил заказ 477 точно по графику.,ru
+demo-478,478 nömrəli sifarişin qiyməti bahadır.,az
+demo-479,Order 479 arrived yesterday.,en
+demo-480,"Товар из заказа 480 хороший, но служба поддержки молчит.",ru
+demo-481,481 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-482,Order 482 was overpriced.,en
+demo-483,Заказ 483 прибыл вчера.,ru
+demo-484,"484 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-485,The courier was right on time for order 485.,en
+demo-486,Заказ 486 вышел слишком дорогим.,ru
+demo-487,487 nömrəli sifariş dünən gəldi.,az
+demo-488,"The item in order 488 is excellent, but support ignored me.",en
+demo-489,Курьер доставил заказ 489 точно по графику.,ru
+demo-490,490 nömrəli sifarişin qiyməti bahadır.,az
+demo-491,Order 491 arrived yesterday.,en
+demo-492,"Товар из заказа 492 хороший, но служба поддержки молчит.",ru
+demo-493,493 nömrəli sifarişin çatdırılması vaxtında oldu.,az
+demo-494,Order 494 was overpriced.,en
+demo-495,Заказ 495 прибыл вчера.,ru
+demo-496,"496 nömrəli sifarişin məhsulu əladır, amma dəstək cavab vermədi.",az
+demo-497,The courier was right on time for order 497.,en
+demo-498,Заказ 498 вышел слишком дорогим.,ru
+demo-499,499 nömrəli sifariş dünən gəldi.,az
+demo-500,"The item in order 500 is excellent, but support ignored me.",en

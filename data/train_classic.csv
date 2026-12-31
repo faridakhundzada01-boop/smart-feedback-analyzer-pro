@@ -1,0 +1,265 @@
+id,text,lang,overall,price,quality,delivery,service
+train-001,Customer service was rude.,en,negative,,,,negative
+train-002,"Поддержка помогла, но курьер потерял посылку.",ru,mixed,,,negative,positive
+train-003,"Доставка пришла вовремя, но курьер потерял посылку.",ru,mixed,,,mixed,
+train-004,"Support sorted it out, but customer service was rude.",en,mixed,,,,mixed
+train-005,Endirim tətbiq edilmədi.,az,negative,negative,,,
+train-006,"Товар прочный и качественный, но ткань порвалась.",ru,mixed,,mixed,,
+train-007,"Доставка пришла вовремя, но сервис был грубым.",ru,mixed,,,positive,negative
+train-008,"Ткань приятная и крепкая, но ткань порвалась.",ru,mixed,,mixed,,
+train-009,Modelin rəngi göydür.,az,neutral,,neutral,,
+train-010,"The discount saved me money, but the courier lost my parcel.",en,mixed,positive,,negative,
+train-011,"Курьер приехал быстро, но скидку не применили.",ru,mixed,negative,,positive,
+train-012,"Parça möhkəm və rahatdır, amma kuryer sifarişi itirdi.",az,mixed,,positive,negative,
+train-013,"Сервис быстро решил вопрос, но сервис был грубым.",ru,mixed,,,,mixed
+train-014,"Ткань приятная и крепкая, но цена завышена.",ru,mixed,negative,positive,,
+train-015,Номер службы поддержки указан на чеке.,ru,neutral,,,,neutral
+train-016,"Курьер приехал быстро, но цена завышена.",ru,mixed,negative,,positive,
+train-017,"Müştəri xidməti kömək etdi, amma dəstək heç cavab vermədi.",az,mixed,,,,mixed
+train-018,"The price was fair, but the courier lost my parcel.",en,mixed,positive,,negative,
+train-019,Написал в поддержку по почте.,ru,neutral,,,,neutral
+train-020,"Курьер приехал быстро, но сервис был грубым.",ru,mixed,,,positive,negative
+train-021,"The fabric is excellent, but the product broke on first use.",en,mixed,,mixed,,
+train-022,"Хорошая скидка, но скидку не применили.",ru,mixed,mixed,,,
+train-023,"The price was fair, but the price was too high.",en,mixed,mixed,,,
+train-024,"Müştəri xidməti kömək etdi, amma qiymət çox bahadır.",az,mixed,negative,,,positive
+train-025,"Kuryer paketi tez gətirdi, amma çatdırılma gecikdi.",az,mixed,,,mixed,
+train-026,"Qiymət münasib idi, amma parça ilk yuyulmada cırıldı.",az,mixed,positive,negative,,
+train-027,"The price was fair, but delivery was late.",en,mixed,positive,,negative,
+train-028,"Çatdırılma vaxtında oldu, amma kuryer sifarişi itirdi.",az,mixed,,,mixed,
+train-029,"The courier brought it quickly, but the fabric ripped.",en,mixed,,negative,positive,
+train-030,"Dəstək problemi həll etdi, amma məhsul qüsurlu çıxdı.",az,mixed,,negative,,positive
+train-031,"Доставка пришла вовремя, но доставка задержалась.",ru,mixed,,,mixed,
+train-032,Qiymət qəbzdə yazılıb.,az,neutral,neutral,,,
+train-033,"Поддержка помогла, но скидку не применили.",ru,mixed,negative,,,positive
+train-034,"The product feels sturdy, but the price was too high.",en,mixed,negative,positive,,
+train-035,Сервис был грубым.,ru,negative,,,,negative
+train-036,"Customer service was helpful, but the product broke on first use.",en,mixed,,negative,,positive
+train-037,"Курьер приехал быстро, но доставка задержалась.",ru,mixed,,,mixed,
+train-038,The courier lost my parcel.,en,negative,,,negative,
+train-039,"Customer service was helpful, but delivery was late.",en,mixed,,,negative,positive
+train-040,Скидку не применили.,ru,negative,negative,,,
+train-041,Qiymət çox bahadır.,az,negative,negative,,,
+train-042,The discount saved me money.,en,positive,positive,,,
+train-043,Paket filialdan götürüldü.,az,neutral,,,neutral,
+train-044,"Müştəri xidməti kömək etdi, amma endirim tətbiq edilmədi.",az,mixed,negative,,,positive
+train-045,"Çatdırılma vaxtında oldu, amma parça ilk yuyulmada cırıldı.",az,mixed,,negative,positive,
+train-046,"Müştəri xidməti kömək etdi, amma xidmət kobud idi.",az,mixed,,,,mixed
+train-047,"The fabric is excellent, but the discount was never applied.",en,mixed,negative,positive,,
+train-048,"The product feels sturdy, but the fabric ripped.",en,mixed,,mixed,,
+train-049,Товар сделан из металла.,ru,neutral,,neutral,,
+train-050,"Parça möhkəm və rahatdır, amma qiymət çox bahadır.",az,mixed,negative,positive,,
+train-051,"Хорошая скидка, но сервис был грубым.",ru,mixed,positive,,,negative
+train-052,"Курьер приехал быстро, но товар сломался в первый день.",ru,mixed,,negative,positive,
+train-053,"Məhsul keyfiyyətlidir, amma parça ilk yuyulmada cırıldı.",az,mixed,,mixed,,
+train-054,"The product feels sturdy, but the product broke on first use.",en,mixed,,mixed,,
+train-055,"Поддержка помогла, но доставка задержалась.",ru,mixed,,,negative,positive
+train-056,"Товар прочный и качественный, но скидку не применили.",ru,mixed,negative,positive,,
+train-057,"Поддержка помогла, но поддержка не ответила.",ru,mixed,,,,mixed
+train-058,"The discount saved me money, but the fabric ripped.",en,mixed,positive,negative,,
+train-059,Товар прочный и качественный.,ru,positive,,positive,,
+train-060,"Endirim sərfəli oldu, amma endirim tətbiq edilmədi.",az,mixed,mixed,,,
+train-061,The fabric ripped.,en,negative,,negative,,
+train-062,Delivery was late.,en,negative,,,negative,
+train-063,"Delivery arrived right on time, but the price was too high.",en,mixed,negative,,positive,
+train-064,"Поддержка помогла, но сервис был грубым.",ru,mixed,,,,mixed
+train-065,Xidmət nömrəsi qəbzdədir.,az,neutral,,,,neutral
+train-066,"Çatdırılma vaxtında oldu, amma məhsul qüsurlu çıxdı.",az,mixed,,negative,positive,
+train-067,"Customer service was helpful, but customer service was rude.",en,mixed,,,,mixed
+train-068,"Доставка пришла вовремя, но ткань порвалась.",ru,mixed,,negative,positive,
+train-069,"The courier brought it quickly, but customer service was rude.",en,mixed,,,positive,negative
+train-070,"Dəstək problemi həll etdi, amma parça ilk yuyulmada cırıldı.",az,mixed,,negative,,positive
+train-071,Ткань порвалась.,ru,negative,,negative,,
+train-072,Məhsul qüsurlu çıxdı.,az,negative,,negative,,
+train-073,Доставка задержалась.,ru,negative,,,negative,
+train-074,"Поддержка помогла, но ткань порвалась.",ru,mixed,,negative,,positive
+train-075,"Endirim sərfəli oldu, amma məhsul qüsurlu çıxdı.",az,mixed,positive,negative,,
+train-076,"The fabric is excellent, but the fabric ripped.",en,mixed,,mixed,,
+train-077,"Parça möhkəm və rahatdır, amma məhsul qüsurlu çıxdı.",az,mixed,,mixed,,
+train-078,Customer service was helpful.,en,positive,,,,positive
+train-079,Sifarişin qiyməti 24 manatdır.,az,neutral,neutral,,,
+train-080,"Support sorted it out, but delivery was late.",en,mixed,,,negative,positive
+train-081,"Доставка пришла вовремя, но цена завышена.",ru,mixed,negative,,positive,
+train-082,"The price was fair, but support ignored me.",en,mixed,positive,,,negative
+train-083,"Delivery arrived right on time, but the fabric ripped.",en,mixed,,negative,positive,
+train-084,"The discount saved me money, but delivery was late.",en,mixed,positive,,negative,
+train-085,"Курьер приехал быстро, но курьер потерял посылку.",ru,mixed,,,mixed,
+train-086,I collected the parcel at the depot.,en,neutral,,,neutral,
+train-087,"Parça möhkəm və rahatdır, amma parça ilk yuyulmada cırıldı.",az,mixed,,mixed,,
+train-088,Dəstək problemi həll etdi.,az,positive,,,,positive
+train-089,Курьер приехал быстро.,ru,positive,,,positive,
+train-090,"Müştəri xidməti kömək etdi, amma parça ilk yuyulmada cırıldı.",az,mixed,,negative,,positive
+train-091,The fabric is excellent.,en,positive,,positive,,
+train-092,"Müştəri xidməti kömək etdi, amma kuryer sifarişi itirdi.",az,mixed,,,negative,positive
+train-093,"Endirim sərfəli oldu, amma xidmət kobud idi.",az,mixed,positive,,,negative
+train-094,"Delivery arrived right on time, but delivery was late.",en,mixed,,,mixed,
+train-095,Kuryer paketi tez gətirdi.,az,positive,,,positive,
+train-096,"Support sorted it out, but the fabric ripped.",en,mixed,,negative,,positive
+train-097,Xidmət kobud idi.,az,negative,,,,negative
+train-098,"Çatdırılma vaxtında oldu, amma çatdırılma gecikdi.",az,mixed,,,mixed,
+train-099,"Qiymət münasib idi, amma kuryer sifarişi itirdi.",az,mixed,positive,,negative,
+train-100,Delivery arrived right on time.,en,positive,,,positive,
+train-101,"Хорошая скидка, но доставка задержалась.",ru,mixed,positive,,negative,
+train-102,Qiymət münasib idi.,az,positive,positive,,,
+train-103,"Хорошая скидка, но цена завышена.",ru,mixed,mixed,,,
+train-104,Посылку забрали из пункта выдачи.,ru,neutral,,,neutral,
+train-105,"Товар прочный и качественный, но доставка задержалась.",ru,mixed,,positive,negative,
+train-106,"Qiymət münasib idi, amma dəstək heç cavab vermədi.",az,mixed,positive,,,negative
+train-107,"The discount saved me money, but the discount was never applied.",en,mixed,mixed,,,
+train-108,"Customer service was helpful, but support ignored me.",en,mixed,,,,mixed
+train-109,"Dəstək problemi həll etdi, amma çatdırılma gecikdi.",az,mixed,,,negative,positive
+train-110,The product broke on first use.,en,negative,,negative,,
+train-111,"Endirim sərfəli oldu, amma çatdırılma gecikdi.",az,mixed,positive,,negative,
+train-112,"Цена вполне разумная, но поддержка не ответила.",ru,mixed,positive,,,negative
+train-113,"Delivery arrived right on time, but support ignored me.",en,mixed,,,positive,negative
+train-114,"The price was fair, but the discount was never applied.",en,mixed,mixed,,,
+train-115,"Delivery arrived right on time, but the product broke on first use.",en,mixed,,negative,positive,
+train-116,"Customer service was helpful, but the discount was never applied.",en,mixed,negative,,,positive
+train-117,"The fabric is excellent, but delivery was late.",en,mixed,,positive,negative,
+train-118,"Ткань приятная и крепкая, но курьер потерял посылку.",ru,mixed,,positive,negative,
+train-119,"Доставка пришла вовремя, но скидку не применили.",ru,mixed,negative,,positive,
+train-120,Support ignored me.,en,negative,,,,negative
+train-121,"Kuryer paketi tez gətirdi, amma xidmət kobud idi.",az,mixed,,,positive,negative
+train-122,"Qiymət münasib idi, amma çatdırılma gecikdi.",az,mixed,positive,,negative,
+train-123,"Цена вполне разумная, но товар сломался в первый день.",ru,mixed,positive,negative,,
+train-124,Доставка была в среду.,ru,neutral,,,neutral,
+train-125,"Müştəri xidməti kömək etdi, amma məhsul qüsurlu çıxdı.",az,mixed,,negative,,positive
+train-126,"Məhsul keyfiyyətlidir, amma çatdırılma gecikdi.",az,mixed,,positive,negative,
+train-127,Поддержка не ответила.,ru,negative,,,,negative
+train-128,Хорошая скидка.,ru,positive,positive,,,
+train-129,"Товар прочный и качественный, но поддержка не ответила.",ru,mixed,,positive,,negative
+train-130,"Ткань приятная и крепкая, но поддержка не ответила.",ru,mixed,,positive,,negative
+train-131,"Товар прочный и качественный, но курьер потерял посылку.",ru,mixed,,positive,negative,
+train-132,"Qiymət münasib idi, amma məhsul qüsurlu çıxdı.",az,mixed,positive,negative,,
+train-133,"Сервис быстро решил вопрос, но поддержка не ответила.",ru,mixed,,,,mixed
+train-134,"Товар прочный и качественный, но товар сломался в первый день.",ru,mixed,,mixed,,
+train-135,"The discount saved me money, but support ignored me.",en,mixed,positive,,,negative
+train-136,"The fabric is excellent, but the price was too high.",en,mixed,negative,positive,,
+train-137,"Delivery arrived right on time, but the courier lost my parcel.",en,mixed,,,mixed,
+train-138,Цена вполне разумная.,ru,positive,positive,,,
+train-139,"Цена вполне разумная, но цена завышена.",ru,mixed,mixed,,,
+train-140,"Delivery arrived right on time, but customer service was rude.",en,mixed,,,positive,negative
+train-141,The service number is on the receipt.,en,neutral,,,,neutral
+train-142,"The courier brought it quickly, but the price was too high.",en,mixed,negative,,positive,
+train-143,"Цена вполне разумная, но доставка задержалась.",ru,mixed,positive,,negative,
+train-144,"Курьер приехал быстро, но поддержка не ответила.",ru,mixed,,,positive,negative
+train-145,"Kuryer paketi tez gətirdi, amma parça ilk yuyulmada cırıldı.",az,mixed,,negative,positive,
+train-146,"Endirim sərfəli oldu, amma kuryer sifarişi itirdi.",az,mixed,positive,,negative,
+train-147,"Цена вполне разумная, но сервис был грубым.",ru,mixed,positive,,,negative
+train-148,"Qiymət münasib idi, amma xidmət kobud idi.",az,mixed,positive,,,negative
+train-149,"Цена вполне разумная, но курьер потерял посылку.",ru,mixed,positive,,negative,
+train-150,The courier brought it quickly.,en,positive,,,positive,
+train-151,"The discount saved me money, but customer service was rude.",en,mixed,positive,,,negative
+train-152,"Хорошая скидка, но поддержка не ответила.",ru,mixed,positive,,,negative
+train-153,"Цена вполне разумная, но скидку не применили.",ru,mixed,mixed,,,
+train-154,"Delivery arrived right on time, but the discount was never applied.",en,mixed,negative,,positive,
+train-155,"Parça möhkəm və rahatdır, amma xidmət kobud idi.",az,mixed,,positive,,negative
+train-156,Çatdırılma gecikdi.,az,negative,,,negative,
+train-157,"Товар прочный и качественный, но сервис был грубым.",ru,mixed,,positive,,negative
+train-158,Delivery was on Tuesday.,en,neutral,,,neutral,
+train-159,"Müştəri xidməti kömək etdi, amma çatdırılma gecikdi.",az,mixed,,,negative,positive
+train-160,"Сервис быстро решил вопрос, но товар сломался в первый день.",ru,mixed,,negative,,positive
+train-161,Курьер потерял посылку.,ru,negative,,,negative,
+train-162,Çatdırılma bazar ertəsi oldu.,az,neutral,,,neutral,
+train-163,"Dəstək problemi həll etdi, amma kuryer sifarişi itirdi.",az,mixed,,,negative,positive
+train-164,"Курьер приехал быстро, но ткань порвалась.",ru,mixed,,negative,positive,
+train-165,"The fabric is excellent, but support ignored me.",en,mixed,,positive,,negative
+train-166,"Support sorted it out, but the discount was never applied.",en,mixed,negative,,,positive
+train-167,"Çatdırılma vaxtında oldu, amma dəstək heç cavab vermədi.",az,mixed,,,positive,negative
+train-168,Доставка пришла вовремя.,ru,positive,,,positive,
+train-169,"The discount saved me money, but the product broke on first use.",en,mixed,positive,negative,,
+train-170,"Доставка пришла вовремя, но поддержка не ответила.",ru,mixed,,,positive,negative
+train-171,"Kuryer paketi tez gətirdi, amma məhsul qüsurlu çıxdı.",az,mixed,,negative,positive,
+train-172,"The product feels sturdy, but delivery was late.",en,mixed,,positive,negative,
+train-173,"Parça möhkəm və rahatdır, amma endirim tətbiq edilmədi.",az,mixed,negative,positive,,
+train-174,Материал указан на этикетке.,ru,neutral,,neutral,,
+train-175,"The courier brought it quickly, but the courier lost my parcel.",en,mixed,,,mixed,
+train-176,Müştəri xidməti kömək etdi.,az,positive,,,,positive
+train-177,"Customer service was helpful, but the fabric ripped.",en,mixed,,negative,,positive
+train-178,"Support sorted it out, but support ignored me.",en,mixed,,,,mixed
+train-179,"Çatdırılma vaxtında oldu, amma xidmət kobud idi.",az,mixed,,,positive,negative
+train-180,"Support sorted it out, but the courier lost my parcel.",en,mixed,,,negative,positive
+train-181,"Məhsul keyfiyyətlidir, amma dəstək heç cavab vermədi.",az,mixed,,positive,,negative
+train-182,The price was twelve pounds.,en,neutral,neutral,,,
+train-183,The product feels sturdy.,en,positive,,positive,,
+train-184,"Məhsul keyfiyyətlidir, amma endirim tətbiq edilmədi.",az,mixed,negative,positive,,
+train-185,The discount was never applied.,en,negative,negative,,,
+train-186,"Support sorted it out, but the price was too high.",en,mixed,negative,,,positive
+train-187,"The price was fair, but the product broke on first use.",en,mixed,positive,negative,,
+train-188,"Ткань приятная и крепкая, но доставка задержалась.",ru,mixed,,positive,negative,
+train-189,"Ткань приятная и крепкая, но скидку не применили.",ru,mixed,negative,positive,,
+train-190,"Qiymət münasib idi, amma endirim tətbiq edilmədi.",az,mixed,mixed,,,
+train-191,"Сервис быстро решил вопрос, но цена завышена.",ru,mixed,negative,,,positive
+train-192,"Цена вполне разумная, но ткань порвалась.",ru,mixed,positive,negative,,
+train-193,"Dəstək problemi həll etdi, amma qiymət çox bahadır.",az,mixed,negative,,,positive
+train-194,"Kuryer paketi tez gətirdi, amma qiymət çox bahadır.",az,mixed,negative,,positive,
+train-195,"Customer service was helpful, but the courier lost my parcel.",en,mixed,,,negative,positive
+train-196,"Хорошая скидка, но курьер потерял посылку.",ru,mixed,positive,,negative,
+train-197,Kuryer sifarişi itirdi.,az,negative,,,negative,
+train-198,Цена завышена.,ru,negative,negative,,,
+train-199,"Məhsul keyfiyyətlidir, amma kuryer sifarişi itirdi.",az,mixed,,positive,negative,
+train-200,"The courier brought it quickly, but the discount was never applied.",en,mixed,negative,,positive,
+train-201,The price was too high.,en,negative,negative,,,
+train-202,"The courier brought it quickly, but support ignored me.",en,mixed,,,positive,negative
+train-203,"Customer service was helpful, but the price was too high.",en,mixed,negative,,,positive
+train-204,"Dəstək problemi həll etdi, amma endirim tətbiq edilmədi.",az,mixed,negative,,,positive
+train-205,"The product feels sturdy, but customer service was rude.",en,mixed,,positive,,negative
+train-206,Dəstəyə e-poçt yazdım.,az,neutral,,,,neutral
+train-207,The item is made of metal.,en,neutral,,neutral,,
+train-208,"Endirim sərfəli oldu, amma parça ilk yuyulmada cırıldı.",az,mixed,positive,negative,,
+train-209,"The product feels sturdy, but the courier lost my parcel.",en,mixed,,positive,negative,
+train-210,"The price was fair, but the fabric ripped.",en,mixed,positive,negative,,
+train-211,Товар сломался в первый день.,ru,negative,,negative,,
+train-212,Parça ilk yuyulmada cırıldı.,az,negative,,negative,,
+train-213,"Ткань приятная и крепкая, но сервис был грубым.",ru,mixed,,positive,,negative
+train-214,"Kuryer paketi tez gətirdi, amma kuryer sifarişi itirdi.",az,mixed,,,mixed,
+train-215,"Поддержка помогла, но цена завышена.",ru,mixed,negative,,,positive
+train-216,The price was fair.,en,positive,positive,,,
+train-217,"Сервис быстро решил вопрос, но ткань порвалась.",ru,mixed,,negative,,positive
+train-218,The receipt shows the price.,en,neutral,neutral,,,
+train-219,"Qiymət münasib idi, amma qiymət çox bahadır.",az,mixed,mixed,,,
+train-220,The material is cotton.,en,neutral,,neutral,,
+train-221,"Поддержка помогла, но товар сломался в первый день.",ru,mixed,,negative,,positive
+train-222,"Endirim sərfəli oldu, amma qiymət çox bahadır.",az,mixed,mixed,,,
+train-223,"Dəstək problemi həll etdi, amma xidmət kobud idi.",az,mixed,,,,mixed
+train-224,Сервис быстро решил вопрос.,ru,positive,,,,positive
+train-225,"Сервис быстро решил вопрос, но скидку не применили.",ru,mixed,negative,,,positive
+train-226,"Endirim sərfəli oldu, amma dəstək heç cavab vermədi.",az,mixed,positive,,,negative
+train-227,"Доставка пришла вовремя, но товар сломался в первый день.",ru,mixed,,negative,positive,
+train-228,"Dəstək problemi həll etdi, amma dəstək heç cavab vermədi.",az,mixed,,,,mixed
+train-229,I contacted support by email.,en,neutral,,,,neutral
+train-230,Цена указана в чеке.,ru,neutral,neutral,,,
+train-231,"Məhsul keyfiyyətlidir, amma qiymət çox bahadır.",az,mixed,negative,positive,,
+train-232,"Хорошая скидка, но товар сломался в первый день.",ru,mixed,positive,negative,,
+train-233,Поддержка помогла.,ru,positive,,,,positive
+train-234,Endirim sərfəli oldu.,az,positive,positive,,,
+train-235,"Ткань приятная и крепкая, но товар сломался в первый день.",ru,mixed,,mixed,,
+train-236,"Хорошая скидка, но ткань порвалась.",ru,mixed,positive,negative,,
+train-237,"Сервис быстро решил вопрос, но доставка задержалась.",ru,mixed,,,negative,positive
+train-238,"The courier brought it quickly, but the product broke on first use.",en,mixed,,negative,positive,
+train-239,"Сервис быстро решил вопрос, но курьер потерял посылку.",ru,mixed,,,negative,positive
+train-240,"Çatdırılma vaxtında oldu, amma qiymət çox bahadır.",az,mixed,negative,,positive,
+train-241,Support sorted it out.,en,positive,,,,positive
+train-242,"The fabric is excellent, but the courier lost my parcel.",en,mixed,,positive,negative,
+train-243,Цена составляет 700 рублей.,ru,neutral,neutral,,,
+train-244,"Support sorted it out, but the product broke on first use.",en,mixed,,negative,,positive
+train-245,Ткань приятная и крепкая.,ru,positive,,positive,,
+train-246,"Parça möhkəm və rahatdır, amma çatdırılma gecikdi.",az,mixed,,positive,negative,
+train-247,"The fabric is excellent, but customer service was rude.",en,mixed,,positive,,negative
+train-248,Məhsul keyfiyyətlidir.,az,positive,,positive,,
+train-249,"The courier brought it quickly, but delivery was late.",en,mixed,,,mixed,
+train-250,"The product feels sturdy, but the discount was never applied.",en,mixed,negative,positive,,
+train-251,"Kuryer paketi tez gətirdi, amma endirim tətbiq edilmədi.",az,mixed,negative,,positive,
+train-252,"Parça möhkəm və rahatdır, amma dəstək heç cavab vermədi.",az,mixed,,positive,,negative
+train-253,Dəstək heç cavab vermədi.,az,negative,,,,negative
+train-254,Parça möhkəm və rahatdır.,az,positive,,positive,,
+train-255,Məhsul plastikdən hazırlanıb.,az,neutral,,neutral,,
+train-256,"Товар прочный и качественный, но цена завышена.",ru,mixed,negative,positive,,
+train-257,"Məhsul keyfiyyətlidir, amma məhsul qüsurlu çıxdı.",az,mixed,,mixed,,
+train-258,"Məhsul keyfiyyətlidir, amma xidmət kobud idi.",az,mixed,,positive,,negative
+train-259,"Kuryer paketi tez gətirdi, amma dəstək heç cavab vermədi.",az,mixed,,,positive,negative
+train-260,"The discount saved me money, but the price was too high.",en,mixed,mixed,,,
+train-261,"The price was fair, but customer service was rude.",en,mixed,positive,,,negative
+train-262,"The product feels sturdy, but support ignored me.",en,mixed,,positive,,negative
+train-263,Çatdırılma vaxtında oldu.,az,positive,,,positive,
+train-264,"Çatdırılma vaxtında oldu, amma endirim tətbiq edilmədi.",az,mixed,negative,,positive,
