@@ -1,6 +1,6 @@
 # Smart Feedback Analyzer Pro
 
-[Public GitHub repository](https://github.com/faridakhundzada01-boop/smart-feedback-analyzer-pro) · [HTML demo source](docs/index.html)
+[Public GitHub repository](https://github.com/faridakhundzada01-boop/smart-feedback-analyzer-pro) · [GitHub Pages demo](https://faridakhundzada01-boop.github.io/smart-feedback-analyzer-pro/) · [HTML source](docs/index.html)
 
 The static demo shows saved predictions and lets you switch among Azerbaijani, English, and Russian reviews. For live scoring, run FastAPI and Streamlit locally using the instructions below.
 

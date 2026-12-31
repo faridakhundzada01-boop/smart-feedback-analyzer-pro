@@ -13,6 +13,8 @@ The local work covers the required implementation and evidence. A grader decides
 
 ## Before submitting
 
+The [public repository](https://github.com/faridakhundzada01-boop/smart-feedback-analyzer-pro) contains the [static Pages demo](https://faridakhundzada01-boop.github.io/smart-feedback-analyzer-pro/). It displays saved predictions. Live scoring uses the local setup in the README.
+
 1. Create an empty public GitHub repo, push the tracked work, then open it signed out. The CSV is the canonical test set. The local Excel workbook and its lock file are ignored. Close Excel after saving or discarding your edits to clear the active lock.
 2. Host FastAPI and Streamlit. Start FastAPI with `uvicorn src.api:app --host 0.0.0.0 --port $PORT` and Streamlit with `streamlit run app.py --server.address 0.0.0.0 --server.port $PORT` on their respective services. Set Streamlit’s `FEEDBACK_API_URL` to the reachable API URL. Set Gemini credentials only in the API host’s secret settings and use `gemini-3.5-flash-lite` if enabling live Model B. A Model A-only demo can still show saved results for both models. State clearly which models are live.
 3. Test the hosted link signed out. Run a single review, upload the provided CSV with Model A, check both exports, and open Model comparison. Put the public demo URL near the top of the README and confirm it works from the public repo. Check your invitation deadline.
