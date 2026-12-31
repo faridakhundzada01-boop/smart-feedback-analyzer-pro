@@ -1,5 +1,6 @@
 fastapi==0.170.8
 httpx==0.29.0
+numpy==2.6.0
 pydantic==2.14.4
 python-dotenv==1.2.5
 python-multipart==0.0.37

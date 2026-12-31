@@ -32,3 +32,4 @@
 - Stage 1 təsdiqlənib. Layihə daxilində rus dili də əsas tələbdir.
 - Stage 2 tamamlanıb: 264 təlim, 48 inkişaf, 500 demo rəyi və 72 əl ilə etiketləmə yeri yaradılıb. Üç dil, aspekt çıxarışı, Unicode, LLM təkrar sorğusu və token uçotu yoxlanılıb.
 - Test CSV-si hələ doldurulmayıb. Canlı LLM açarı mövcud deyil; provayder davranışı idarə olunan HTTP testləri ilə yoxlanılıb.
+- Stage 3 tamamlanıb: qiymətləndirmə və pytest testləri hazırdır. `artifacts/evaluation.json` və `artifacts/predictions.csv` 48 inkişaf rəyi üzrə həqiqi klassik model nəticələrini saxlayır. Bunlar yekun test nəticələri deyil. Klassik etimad həddi inkişaf dəstində seçilib; LLM həddi canlı inkişaf ölçməsini gözləyir.

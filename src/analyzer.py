@@ -1,3 +1,4 @@
+import os
 from time import perf_counter
 
 from .classic_model import ClassicModel
@@ -5,8 +6,19 @@ from .llm_model import LLMModel, TokenUsage
 from .preprocess import detect_language
 from .schemas import AnalyzeRequest, AnalyzeResponse
 
-# These defaults can be overridden with thresholds selected on development data.
-DEFAULT_THRESHOLDS = {"classic": 0.45, "llm": 0.65}
+# Classic uses the development cutoff. The LLM default is provisional until a live dev run.
+DEFAULT_THRESHOLDS = {"classic": 0.2841, "llm": 0.65}
+
+
+def configured_thresholds() -> dict[str, float]:
+    thresholds = {}
+    for name, default in DEFAULT_THRESHOLDS.items():
+        key = f"{name.upper()}_CONFIDENCE_THRESHOLD"
+        value = float(os.getenv(key, "") or default)
+        if not 0 <= value <= 1:
+            raise ValueError(f"{key} must be a number between 0 and 1")
+        thresholds[name] = value
+    return thresholds
 
 
 class Analyzer:
