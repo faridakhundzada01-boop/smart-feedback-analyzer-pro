@@ -2,6 +2,7 @@
   "split": "dev",
   "dataset": "dev_labeled.csv",
   "n_reviews": 48,
+  "llm_requested": false,
   "auto_language": {
     "accuracy": 1.0,
     "undetermined": 0,

@@ -17,6 +17,6 @@ These are actual Model A outputs from [predictions.csv](predictions.csv), checke
 
 ## Review the final test run
 
-After manual labeling and a live LLM evaluation, run `python eval.py` with both models and verify the new report says `split: test`. Group [predictions.csv](predictions.csv) by review ID. Inspect wrong overall labels, missed or mislabeled aspects, and abstentions. Select ten observed cases across the languages and both models where available. Record the exact review, gold labels, model outputs and evidence, and a plausible cause for each. Keep provider failures separate from sentiment mistakes. Keep the frozen test set out of subsequent tuning.
+After manual labeling and provider setup, calibrate on development data and follow the [final-run instructions](../README.md#final-run-and-submission). Verify the new report says `split: test` and contains both models. Group [predictions.csv](predictions.csv) by review ID. Inspect wrong overall labels, missed or mislabeled aspects, and abstentions. Select ten observed cases across the languages and both models where available. Record the exact review, gold labels, model outputs and evidence, and a plausible cause for each. Report quota and other provider failures separately, since no sentiment was returned. Keep the frozen test set out of subsequent tuning.
 
 The current ten examples are development errors. The manual holdout and live provider comparison are pending.

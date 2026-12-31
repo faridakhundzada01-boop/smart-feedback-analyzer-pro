@@ -20,6 +20,8 @@ MESSAGES = {
     "language_undetermined": "The language could not be detected. Choose a language and try again.",
     "low_confidence": "Low confidence. Review this prediction before using it.",
     "provider_error": "The configured LLM provider did not return a result.",
+    "provider_unconfigured": "Model B needs a provider URL, model, and API key in .env. Model A is available now.",
+    "rate_limited": "The LLM provider reached its rate limit. Retry after the quota resets or use Model A.",
     "invalid_model_output": "The LLM response failed validation after one retry.",
 }
 
@@ -86,7 +88,7 @@ def single_review(llm_available):
             with st.spinner("Analyzing review…"):
                 for selected in (MODELS if compare else (model,)):
                     result = request(
-                        "/analyze", method="POST", timeout=70,
+                        "/analyze", method="POST", timeout=140,
                         json={"text": text, "lang": lang, "model": selected},
                     )
                     if result is not None:
@@ -186,14 +188,21 @@ def model_comparison():
         ("Coverage", "coverage"),
         ("Median latency (ms)", "median_latency_ms"),
         ("p95 latency (ms)", "p95_latency_ms"),
-        ("Cost per 1,000 reviews (USD)", "usd_per_1000_reviews"),
+        ("Configured tier per 1,000 reviews (USD)", "usd_per_1000_reviews"),
+        ("Paid estimate per 1,000 reviews (USD)", "paid_equivalent"),
     ]
     table = []
     for label, key in metrics:
         row = {"Metric": label}
         for model, title in MODELS.items():
             score = report["models"].get(model)
-            value = None if score is None else (score.get(key) if key in score else score["cost"].get(key))
+            value = None
+            if score is not None:
+                cost = score["cost"]
+                if key == "paid_equivalent":
+                    value = (cost.get(key) or {}).get("usd_per_1000_reviews")
+                else:
+                    value = score.get(key, cost.get(key))
             row[title] = "Unavailable" if value is None else f"{value:.3f}"
         table.append(row)
     st.dataframe(pd.DataFrame(table), hide_index=True, width="stretch")
@@ -217,6 +226,8 @@ def main():
     st.caption("Analyze customer feedback across price, quality, delivery, and service.")
     health = request("/health")
     llm_available = bool(health and health["models"]["llm"])
+    if health and not llm_available:
+        st.caption("Model A is ready. Add a provider URL, model, and API key to .env to enable Model B.")
     single, batch, comparison = st.tabs(["Single review", "Batch analysis", "Model comparison"])
     with single:
         single_review(llm_available)

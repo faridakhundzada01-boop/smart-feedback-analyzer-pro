@@ -29,7 +29,19 @@ def test_health_and_russian_single_review(client):
     assert response.json()["lang"] == "ru"
     assert client.post("/analyze", json={"text": "", "lang": "ru"}).status_code == 422
     missing = client.post("/analyze", json={"text": "great product", "model": "llm"}).json()
-    assert missing["uncertain_reason"] == "provider_error" and missing["overall"] is None
+    assert missing["uncertain_reason"] == "provider_unconfigured" and missing["overall"] is None
+
+
+def test_hosted_model_without_key_still_serves_model_a(monkeypatch):
+    monkeypatch.setenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+    monkeypatch.setenv("LLM_API_KEY", "")
+    with TestClient(create_app()) as service:
+        assert service.get("/health").json()["models"] == {"classic": True, "llm": False}
+        assert service.post("/analyze", json={"text": "Good product"}).json()["overall"] is not None
+        result = service.post("/batch?model=llm", files=upload("text\nGreat product\n")).json()
+    assert result["error_count"] == 1
+    assert result["results"][0]["error"] == "provider_unconfigured"
 
 
 def test_batch_520_preserves_order_and_isolates_row_errors(client):

@@ -8,6 +8,7 @@ import os
 from collections import Counter
 from pathlib import Path
 from statistics import median
+from time import sleep
 
 import httpx
 import numpy as np
@@ -115,38 +116,65 @@ def score_rows(rows: list[dict]) -> dict:
     }
 
 
-def money_rate(name: str) -> float | None:
-    raw = os.getenv(name, "").strip()
-    if not raw:
+def money_rate(prefix: str) -> float | None:
+    """Read one USD rate and normalize it to dollars per million tokens."""
+    values = [
+        (f"{prefix}_{suffix}", os.getenv(f"{prefix}_{suffix}", "").strip(), scale)
+        for suffix, scale in (("PER_MILLION", 1), ("PER_1K", 1000))
+    ]
+    supplied = [(name, value, scale) for name, value, scale in values if value]
+    if not supplied:
         return None
-    amount = float(raw)
+    if len(supplied) != 1:
+        raise ValueError(f"Set only one rate unit for {prefix}.")
+    name, raw, scale = supplied[0]
+    try:
+        amount = float(raw) * scale
+    except ValueError:
+        raise ValueError(f"{name} must be a finite, non-negative USD rate") from None
     if not math.isfinite(amount) or amount < 0:
         raise ValueError(f"{name} must be a finite, non-negative USD rate")
     return amount
 
 
-def score_cost(rows: list[dict], model: str, rates: tuple[float | None, float | None]) -> dict:
+def score_cost(
+    rows: list[dict], model: str,
+    rates: tuple[float | None, float | None],
+    paid_rates: tuple[float | None, float | None] = (None, None),
+) -> dict:
     input_tokens = sum(row["input_tokens"] for row in rows)
     output_tokens = sum(row["output_tokens"] for row in rows)
     attempts = sum(row["attempts"] for row in rows)
     reported = sum(row["reported_attempts"] for row in rows)
-    observed = None
-    if model == "classic":
-        observed = 0.0
-    elif reported and None not in rates:
-        observed = (input_tokens * rates[0] + output_tokens * rates[1]) / 1_000_000
-    complete = model == "classic" or attempts == reported
-    per_review = observed / len(rows) if observed is not None and complete else None
+    rejected = sum(row.get("rate_limited_attempts", 0) for row in rows)
+    complete = attempts == reported + rejected
+
+    def price(rate_pair, *, local=False):
+        input_rate, output_rate = rate_pair
+        observed = None
+        if local or (attempts and rate_pair == (0, 0)):
+            observed = 0.0
+        elif reported and input_rate is not None and output_rate is not None:
+            observed = (input_tokens * input_rate + output_tokens * output_rate) / 1_000_000
+        known_total = local or rate_pair == (0, 0) or complete
+        per_review = observed / len(rows) if observed is not None and known_total else None
+        return {
+            "input_usd_per_million": input_rate,
+            "output_usd_per_million": output_rate,
+            "observed_usage_cost_usd": observed,
+            "usd_per_review": per_review,
+            "usd_per_1000_reviews": None if per_review is None else per_review * 1000,
+        }
+
     return {
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
         "api_attempts": attempts,
         "attempts_with_usage": reported,
-        "input_usd_per_million": rates[0] if model == "llm" else None,
-        "output_usd_per_million": rates[1] if model == "llm" else None,
-        "observed_usage_cost_usd": observed,
-        "usd_per_review": per_review,
-        "usd_per_1000_reviews": None if per_review is None else per_review * 1000,
+        "rate_limited_attempts": rejected,
+        "billing_basis": "no_api_calls" if model == "classic" else "configured_tier_rates",
+        **(price((None, None), local=True) if model == "classic" else price(rates)),
+        "paid_equivalent": price(paid_rates) if model == "llm" else None,
     }
 
 
@@ -180,9 +208,11 @@ def recommend_threshold(rows: list[dict]) -> dict | None:
     return None
 
 
-def evaluate_model(analyzer: Analyzer, model: str, reviews: list[dict]) -> list[dict]:
+def evaluate_model(analyzer: Analyzer, model: str, reviews: list[dict], delay_seconds: float = 0) -> list[dict]:
     predictions = []
-    for review in reviews:
+    for index, review in enumerate(reviews):
+        if model == "llm" and index and delay_seconds:
+            sleep(delay_seconds)
         response, usage = analyzer.analyze(AnalyzeRequest(text=review["text"], lang=review["lang"], model=model))
         predictions.append({
             "id": review["id"],
@@ -201,6 +231,7 @@ def evaluate_model(analyzer: Analyzer, model: str, reviews: list[dict]) -> list[
             "output_tokens": usage.output_tokens,
             "attempts": usage.attempts,
             "reported_attempts": usage.reported_attempts,
+            "rate_limited_attempts": usage.rate_limited_attempts,
         })
     return predictions
 
@@ -222,6 +253,16 @@ def write_artifacts(directory: Path, report: dict, predictions: list[dict]) -> N
             })
 
 
+def nonnegative_seconds(raw: str) -> float:
+    try:
+        value = float(raw)
+    except ValueError:
+        raise argparse.ArgumentTypeError("enter a finite, non-negative number of seconds") from None
+    if not math.isfinite(value) or value < 0:
+        raise argparse.ArgumentTypeError("enter a finite, non-negative number of seconds")
+    return value
+
+
 def main(argv=None):
     load_dotenv(ROOT / ".env")
     parser = argparse.ArgumentParser(description=__doc__)
@@ -229,6 +270,12 @@ def main(argv=None):
     parser.add_argument("--models", nargs="+", choices=MODELS, default=list(MODELS))
     parser.add_argument("--reviews", type=Path)
     parser.add_argument("--out", type=Path, default=ROOT / "artifacts")
+    parser.add_argument("--check-data", action="store_true", help="validate labels and overlap without calling either model")
+    parser.add_argument("--delay-seconds", type=nonnegative_seconds, default=0, help="pause between LLM reviews")
+    parser.add_argument(
+        "--max-retry-wait-seconds", type=nonnegative_seconds, default=60,
+        help="total HTTP 429 retry wait allowed per review (default: 60)",
+    )
     args = parser.parse_args(argv)
     path = args.reviews or ROOT / "data" / ("test_labeled.csv" if args.split == "test" else "dev_labeled.csv")
     train_path = ROOT / "data/train_classic.csv"
@@ -236,27 +283,38 @@ def main(argv=None):
         reviews = read_reviews(path)
         if args.split == "test":
             check_holdout(reviews, [train_path, ROOT / "data/dev_labeled.csv", ROOT / "data/sample_batch_500.csv"])
+        if args.check_data:
+            counts = Counter((row["lang"], row["overall"]) for row in reviews)
+            print(f"{path.name}: {len(reviews)} labeled {args.split} reviews passed validation")
+            for lang in LANGUAGES:
+                print(lang, " ".join(f"{label}={counts[lang, label]}" for label in SENTIMENTS))
+            return
         thresholds = configured_thresholds()
-        rates = (money_rate("LLM_INPUT_USD_PER_MILLION"), money_rate("LLM_OUTPUT_USD_PER_MILLION"))
+        use_llm = "llm" in args.models
+        rates = (money_rate("LLM_INPUT_USD"), money_rate("LLM_OUTPUT_USD")) if use_llm else (None, None)
+        paid_rates = (money_rate("LLM_PAID_INPUT_USD"), money_rate("LLM_PAID_OUTPUT_USD")) if use_llm else (None, None)
         report = {
             "split": args.split,
             "dataset": path.name,
             "n_reviews": len(reviews),
             "auto_language": evaluate_detection(reviews),
+            "llm_requested": use_llm,
+            "llm_delay_seconds": args.delay_seconds if use_llm else None,
             "models": {},
         }
         predictions = []
         with httpx.Client(timeout=30) as client:
-            llm = LLMModel.from_env(client)
-            if "llm" in args.models and llm.complete is None:
-                raise ValueError("Set LLM_MODEL and provider credentials or explicitly select --models classic.")
+            llm = LLMModel.from_env(client, max_retry_wait=args.max_retry_wait_seconds) if use_llm else LLMModel(None)
+            if use_llm and llm.complete is None:
+                raise ValueError("Set LLM_BASE_URL, LLM_MODEL, and LLM_API_KEY for a hosted provider, or use --models classic.")
             analyzer = Analyzer(ClassicModel(train_path), llm, thresholds)
             for model in dict.fromkeys(args.models):
-                rows = evaluate_model(analyzer, model, reviews)
+                rows = evaluate_model(analyzer, model, reviews, args.delay_seconds)
                 score = score_rows(rows)
                 score["threshold"] = thresholds[model]
                 score["model_id"] = os.getenv("LLM_MODEL") if model == "llm" else "char-tfidf-logistic-regression"
-                score["cost"] = score_cost(rows, model, rates)
+                score["cost"] = score_cost(rows, model, rates, paid_rates)
+                score["missing_predictions"] = sum(row["predicted_overall"] is None for row in rows)
                 score["by_language"] = {}
                 for lang in LANGUAGES:
                     language_rows = [row for row in rows if row["lang"] == lang]
@@ -270,14 +328,19 @@ def main(argv=None):
     except (OSError, ValueError) as error:
         parser.exit(2, f"Evaluation stopped: {error}\n")
     print(f"{args.split}: {len(reviews)} reviews from {path.name}")
-    print("Model       Macro-F1     Raw F1    Median ms     P95 ms    USD/1,000")
+    print("Model       Macro-F1     Raw F1    Median ms     P95 ms    Tier USD/1K   Paid est. USD/1K")
     for model, score in report["models"].items():
-        cost = score["cost"]["usd_per_1000_reviews"]
-        cost_text = "unavailable" if cost is None else f"{cost:.6f}"
+        cost = score["cost"]
+        tier = cost["usd_per_1000_reviews"]
+        paid = (cost["paid_equivalent"] or {}).get("usd_per_1000_reviews")
+        tier_text = "unavailable" if tier is None else f"{tier:.6f}"
+        paid_text = "unavailable" if paid is None else f"{paid:.6f}"
         print(
             f"{model:10} {score['macro_f1']:9.4f} {score['raw_macro_f1']:10.4f}"
-            f" {score['median_latency_ms']:12.3f} {score['p95_latency_ms']:10.3f} {cost_text:>12}"
+            f" {score['median_latency_ms']:12.3f} {score['p95_latency_ms']:10.3f} {tier_text:>13} {paid_text:>17}"
         )
+        if score["missing_predictions"]:
+            print(f"{model}: {score['missing_predictions']} missing predictions. See uncertainty_reasons in the report.")
     print(f"Reports saved to {args.out}")
 
 

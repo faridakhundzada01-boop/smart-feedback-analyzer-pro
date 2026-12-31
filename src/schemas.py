@@ -7,9 +7,12 @@ LanguageChoice = Literal["auto", "az", "en", "ru"]
 Sentiment = Literal["positive", "neutral", "negative", "mixed"]
 Aspect = Literal["price", "quality", "delivery", "service"]
 ModelName = Literal["classic", "llm"]
-Failure = Literal["language_undetermined", "invalid_model_output", "provider_error"]
+Failure = Literal[
+    "language_undetermined", "invalid_model_output", "provider_error", "provider_unconfigured", "rate_limited"
+]
 UncertainReason = Literal[
-    "low_confidence", "language_undetermined", "invalid_model_output", "provider_error"
+    "low_confidence", "language_undetermined", "invalid_model_output", "provider_error",
+    "provider_unconfigured", "rate_limited"
 ]
 LANGUAGES = get_args(Language)
 SENTIMENTS = get_args(Sentiment)

@@ -5,7 +5,7 @@ import pytest
 
 from src.analyzer import Analyzer
 from src.classic_model import ClassicModel, extract_aspects
-from src.llm_model import ChatCompletions, Completion, LLMModel
+from src.llm_model import ChatCompletions, Completion, LLMModel, retry_after_seconds
 from src.preprocess import detect_language, normalize
 from src.schemas import AnalyzeRequest
 
@@ -86,8 +86,45 @@ def test_invalid_model_output_stops_after_one_retry(classic, content):
 
 
 def test_provider_error_stops_without_retry(classic):
-    with httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(429))) as client:
+    with httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(401))) as client:
         llm = LLMModel(ChatCompletions(client, "https://provider.test/v1", "fixture", ""))
         review, usage = Analyzer(classic, llm).analyze(AnalyzeRequest(text="Good product", model="llm"))
     assert review.uncertain_reason == "provider_error"
     assert usage.attempts == 1 and usage.reported_attempts == 0
+
+
+def test_429_honors_retry_after_and_keeps_usage(classic, monkeypatch):
+    waits = []
+    monkeypatch.setattr("src.llm_model.sleep", waits.append)
+    replies = iter([
+        httpx.Response(429, headers={"Retry-After": "3"}),
+        httpx.Response(200, json={
+            "choices": [{"message": {"content": '{"overall":"positive","aspects":[],"confidence":0.9}'}}],
+            "usage": {"prompt_tokens": 20, "completion_tokens": 8},
+        }),
+    ])
+    with httpx.Client(transport=httpx.MockTransport(lambda _: next(replies))) as client:
+        llm = LLMModel(ChatCompletions(client, "https://provider.test/v1", "fixture", ""))
+        review, usage = Analyzer(classic, llm).analyze(AnalyzeRequest(text="Good product", model="llm"))
+    assert review.overall == "positive"
+    assert waits == [3]
+    assert usage.attempts == 2 and usage.reported_attempts == usage.rate_limited_attempts == 1
+    assert usage.input_tokens == 20 and usage.output_tokens == 8
+
+
+@pytest.mark.parametrize(("header", "waits", "attempts"), [(None, [2, 4], 3), ("900", [], 1)])
+def test_429_retry_budget_exhaustion(classic, monkeypatch, header, waits, attempts):
+    slept = []
+    monkeypatch.setattr("src.llm_model.sleep", slept.append)
+    headers = {"Retry-After": header} if header else {}
+    with httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(429, headers=headers))) as client:
+        llm = LLMModel(ChatCompletions(client, "https://provider.test/v1", "fixture", ""))
+        review, usage = Analyzer(classic, llm).analyze(AnalyzeRequest(text="Good product", model="llm"))
+    assert review.overall is None and review.uncertain_reason == "rate_limited"
+    assert slept == waits
+    assert usage.attempts == usage.rate_limited_attempts == attempts
+
+
+def test_retry_after_supports_http_dates():
+    assert retry_after_seconds("Wed, 21 Oct 2015 07:28:00 GMT") == 0
+    assert retry_after_seconds("invalid") is None

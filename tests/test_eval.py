@@ -3,7 +3,9 @@ import json
 
 import pytest
 
-from eval import check_holdout, main, recommend_threshold, score_cost, score_rows
+from eval import check_holdout, evaluate_model, main, money_rate, recommend_threshold, score_cost, score_rows
+from src.analyzer import Analyzer
+from src.llm_model import Completion, LLMModel, RateLimited
 from src.classic_model import ROOT
 
 
@@ -46,6 +48,51 @@ def test_token_cost_and_missing_usage():
     assert score_cost(rows, "classic", (None, None))["usd_per_review"] == 0
 
 
+def test_free_tier_and_paid_estimate_are_independent():
+    row = prediction()
+    row["attempts"] = 2
+    row["rate_limited_attempts"] = 1
+    cost = score_cost([row], "llm", (0.0, 0.0), (2.0, 8.0))
+    assert cost["usd_per_review"] == 0 and cost["usd_per_1000_reviews"] == 0
+    assert cost["paid_equivalent"]["usd_per_1000_reviews"] == pytest.approx(0.4)
+    # An additional request with unknown usage leaves the paid estimate incomplete.
+    row["attempts"] = 3
+    cost = score_cost([row], "llm", (0.0, 0.0), (2.0, 8.0))
+    assert cost["usd_per_1000_reviews"] == 0
+    assert cost["paid_equivalent"]["usd_per_1000_reviews"] is None
+
+
+def test_money_rate_accepts_either_unit(monkeypatch):
+    monkeypatch.delenv("LLM_PAID_INPUT_USD_PER_MILLION", raising=False)
+    monkeypatch.setenv("LLM_PAID_INPUT_USD_PER_1K", "0.002")
+    assert money_rate("LLM_PAID_INPUT_USD") == pytest.approx(2.0)
+    monkeypatch.setenv("LLM_PAID_INPUT_USD_PER_MILLION", "2")
+    with pytest.raises(ValueError, match="only one rate unit"):
+        money_rate("LLM_PAID_INPUT_USD")
+    monkeypatch.delenv("LLM_PAID_INPUT_USD_PER_1K")
+    assert money_rate("LLM_PAID_INPUT_USD") == pytest.approx(2.0)
+
+
+def test_paced_evaluation_continues_after_a_rate_limited_row(monkeypatch):
+    reviews = [
+        {"id": str(i), "text": f"Review {i}", "lang": "en", "overall": "neutral", "aspects": {}}
+        for i in range(72)
+    ]
+    waits = []
+    monkeypatch.setattr("eval.sleep", waits.append)
+
+    def complete(messages):
+        if json.loads(messages[-1]["content"])["review"] == "Review 0":
+            raise RateLimited(90)
+        return Completion('{"overall":"neutral","aspects":[],"confidence":0.9}', (25, 8))
+
+    analyzer = Analyzer(None, LLMModel(complete))
+    results = evaluate_model(analyzer, "llm", reviews, delay_seconds=4)
+    assert len(results) == 72 and waits == [4] * 71
+    assert results[0]["uncertain_reason"] == "rate_limited"
+    assert results[-1]["predicted_overall"] == "neutral"
+
+
 def test_threshold_uses_development_coverage_floor():
     rows = [prediction()] * 4 + [prediction(guess="negative", confidence=0.4)]
     assert recommend_threshold(rows) == {"threshold": 0.9, "coverage": 0.8, "accepted_accuracy": 1.0}
@@ -76,3 +123,9 @@ def test_cli_refuses_unlabeled_test_and_runs_development(tmp_path, capsys):
     with (tmp_path / "predictions.csv").open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     assert len(rows) == 48 and {row["split"] for row in rows} == {"dev"}
+
+
+def test_check_data_does_not_require_provider_or_write_reports(tmp_path, capsys):
+    main(["--split", "dev", "--check-data", "--out", str(tmp_path)])
+    assert "48 labeled dev reviews passed validation" in capsys.readouterr().out
+    assert not list(tmp_path.iterdir())

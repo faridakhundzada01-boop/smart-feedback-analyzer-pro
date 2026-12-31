@@ -2,8 +2,12 @@
 .env.*
 !.env.example
 .venv/
+venv/
 __pycache__/
 .pytest_cache/
+.cache/
+.mypy_cache/
+.ruff_cache/
 *.py[cod]
 .streamlit/secrets.toml
 docs/assignment.pdf
