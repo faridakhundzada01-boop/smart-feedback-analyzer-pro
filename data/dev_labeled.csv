@@ -1,4 +1,4 @@
-id,text,lang,overall,price,quality,delivery,service
+﻿id,text,lang,overall,price,quality,delivery,service
 dev-001,Belə keyfiyyətə bu məbləğ çox sərfəlidir,az,positive,positive,,,
 dev-002,"Qapaq bərk oturur, material da xoşuma gəldi",az,positive,,positive,,
 dev-003,Bağlamanı söz verdikləri saatda təhvil aldım,az,positive,,,positive,

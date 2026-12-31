@@ -1,4 +1,6 @@
 .env
+/data/*.xlsx
+/data/~$*.xlsx
 .env.*
 !.env.example
 .venv/

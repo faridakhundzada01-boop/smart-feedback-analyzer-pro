@@ -5,7 +5,7 @@ import pytest
 
 from src.analyzer import Analyzer
 from src.classic_model import ClassicModel, extract_aspects
-from src.llm_model import ChatCompletions, Completion, LLMModel, retry_after_seconds
+from src.llm_model import ChatCompletions, Completion, LLMModel, restore_evidence_letter, retry_after_seconds
 from src.preprocess import detect_language, normalize
 from src.schemas import AnalyzeRequest
 
@@ -128,3 +128,11 @@ def test_429_retry_budget_exhaustion(classic, monkeypatch, header, waits, attemp
 def test_retry_after_supports_http_dates():
     assert retry_after_seconds("Wed, 21 Oct 2015 07:28:00 GMT") == 0
     assert retry_after_seconds("invalid") is None
+
+
+def test_evidence_repair_only_restores_a_unique_dropped_letter():
+    quote = "Bu bağlamanın ölçüsünü göstərilər."
+    source = "Bu bağlamanın ölçüsünü göstərirlər."
+    assert restore_evidence_letter(quote, source) == source
+    assert restore_evidence_letter(quote, source + " Bu bağlamanın ölçüsünü göstərilşər.") == quote
+    assert restore_evidence_letter("unrelated wording that never appeared", source) == "unrelated wording that never appeared"

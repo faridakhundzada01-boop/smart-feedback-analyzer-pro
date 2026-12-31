@@ -1,4 +1,4 @@
-id,text,lang,overall,price,quality,delivery,service
+﻿id,text,lang,overall,price,quality,delivery,service
 train-001,Customer service was rude.,en,negative,,,,negative
 train-002,"Поддержка помогла, но курьер потерял посылку.",ru,mixed,,,negative,positive
 train-003,"Доставка пришла вовремя, но курьер потерял посылку.",ru,mixed,,,mixed,

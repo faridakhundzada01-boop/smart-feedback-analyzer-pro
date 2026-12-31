@@ -1,73 +1,73 @@
-id,text,lang,overall,price,quality,delivery,service,target_overall
-test-001,,az,,,,,,positive
-test-002,,az,,,,,,positive
-test-003,,az,,,,,,positive
-test-004,,az,,,,,,positive
-test-005,,az,,,,,,positive
-test-006,,az,,,,,,positive
-test-007,,az,,,,,,neutral
-test-008,,az,,,,,,neutral
-test-009,,az,,,,,,neutral
-test-010,,az,,,,,,neutral
-test-011,,az,,,,,,neutral
-test-012,,az,,,,,,neutral
-test-013,,az,,,,,,negative
-test-014,,az,,,,,,negative
-test-015,,az,,,,,,negative
-test-016,,az,,,,,,negative
-test-017,,az,,,,,,negative
-test-018,,az,,,,,,negative
-test-019,,az,,,,,,mixed
-test-020,,az,,,,,,mixed
-test-021,,az,,,,,,mixed
-test-022,,az,,,,,,mixed
-test-023,,az,,,,,,mixed
-test-024,,az,,,,,,mixed
-test-025,,en,,,,,,positive
-test-026,,en,,,,,,positive
-test-027,,en,,,,,,positive
-test-028,,en,,,,,,positive
-test-029,,en,,,,,,positive
-test-030,,en,,,,,,positive
-test-031,,en,,,,,,neutral
-test-032,,en,,,,,,neutral
-test-033,,en,,,,,,neutral
-test-034,,en,,,,,,neutral
-test-035,,en,,,,,,neutral
-test-036,,en,,,,,,neutral
-test-037,,en,,,,,,negative
-test-038,,en,,,,,,negative
-test-039,,en,,,,,,negative
-test-040,,en,,,,,,negative
-test-041,,en,,,,,,negative
-test-042,,en,,,,,,negative
-test-043,,en,,,,,,mixed
-test-044,,en,,,,,,mixed
-test-045,,en,,,,,,mixed
-test-046,,en,,,,,,mixed
-test-047,,en,,,,,,mixed
-test-048,,en,,,,,,mixed
-test-049,,ru,,,,,,positive
-test-050,,ru,,,,,,positive
-test-051,,ru,,,,,,positive
-test-052,,ru,,,,,,positive
-test-053,,ru,,,,,,positive
-test-054,,ru,,,,,,positive
-test-055,,ru,,,,,,neutral
-test-056,,ru,,,,,,neutral
-test-057,,ru,,,,,,neutral
-test-058,,ru,,,,,,neutral
-test-059,,ru,,,,,,neutral
-test-060,,ru,,,,,,neutral
-test-061,,ru,,,,,,negative
-test-062,,ru,,,,,,negative
-test-063,,ru,,,,,,negative
-test-064,,ru,,,,,,negative
-test-065,,ru,,,,,,negative
-test-066,,ru,,,,,,negative
-test-067,,ru,,,,,,mixed
-test-068,,ru,,,,,,mixed
-test-069,,ru,,,,,,mixed
-test-070,,ru,,,,,,mixed
-test-071,,ru,,,,,,mixed
-test-072,,ru,,,,,,mixed
+﻿id,text,lang,overall,price,quality,delivery,service,target_overall
+test-001,"Kitabları elə bükmüşdülər ki, qutu yağışdan islansa da, içində bir səhifə də nəmlənməmişdi.",az,positive,,,positive,,positive
+test-002,Mətbəx tərəzisi bir qramı da tutur. Çörək bişirəndə çox işimə yarayır.,az,positive,,positive,,,positive
+test-003,"Hissə-hissə ödədim, yekunda bir qəpik də faiz çıxmadı. Elə bunu axtarırdım.",az,positive,positive,,,,positive
+test-004,Almaq istədiyim filtrin köhnə modelə getmədiyini satıcı qabaqcadan dedi. Boş yerə pul xərcləmədim.,az,positive,,neutral,,positive,positive
+test-005,Çantanın qayışı çiynimi vurmur. Hər gün işə bununla gedirəm.,az,positive,,positive,,,positive
+test-006,Qaytaracağım qutunu özləri gəlib evdən götürdülər. Mənim üçün çox rahat oldu.,az,positive,,,,positive,positive
+test-007,Mən 128 GB olan variantı seçdim.,az,neutral,,neutral,,,neutral
+test-008,Götürmə şkafının kodu SMS-lə gəlir.,az,neutral,,,neutral,,neutral
+test-009,Abunəlik ayın sonunda avtomatik yenilənir.,az,neutral,,,,neutral,neutral
+test-010,Dəstin içində altı boşqab var.,az,neutral,,neutral,,,neutral
+test-011,Ölçü cədvəli saytda «Xüsusiyyətlər» bölməsindədir.,az,neutral,,,,,neutral
+test-012,Qəbzi elektron poçta göndərirlər.,az,neutral,,,,neutral,neutral
+test-013,"Elana «qoxusuz» yazıblar, kremdən isə kəskin ətir iyi gəlir. İstifadə edə bilmədim.",az,negative,,negative,,,negative
+test-014,Qaytarmağı lap asan ediblər. Göstərdikləri QR kod heç bir səhifə açmır.,az,negative,,,,negative,negative
+test-015,"Evdə idim, qapını da döyməyiblər. Bağlamanı pilləkənin altından tapdım.",az,negative,,,negative,,negative
+test-016,Ödənişdən sonra sığorta pulu da çıxılıb. Mən elə bir şey seçməmişdim.,az,negative,negative,,,,negative
+test-017,"Pərdəni 140 sm enində sifariş etmişdim, 112 sm çıxdı. Pəncərəni örtmür.",az,negative,,negative,,,negative
+test-018,"Eyni şəkli dörd dəfə yükləmişəm, hər dəfə sorğunu təzədən açmağımı istəyirlər. Bezdim artıq.",az,negative,,,,negative,negative
+test-019,"Tozsoran xalıdakı tükləri yığır. Səsi də elə yüksəkdir ki, səhər işə sala bilmirəm.",az,mixed,,mixed,,,mixed
+test-020,"İkinci fincanı yarı qiymətə almaq sərf elədi. Evdə gördüm ki, birinin ağzı çatlayıb.",az,mixed,positive,negative,,,mixed
+test-021,Satıcı dəyişmək istədiyim ayaqqabının uyğun ölçüsünü tapdı. Yenisi üçün bir də göndəriş pulu istəmələri xoşuma gəlmədi.,az,mixed,negative,,,positive,mixed
+test-022,"Götürmə şkafının gecə də açıq olması əladır. Qutunun üstünə tamam başqa ad yapışdırmışdılar, öz sifarişim olduğunu evdə bildim.",az,mixed,,,mixed,,mixed
+test-023,"Blender xəmiri yaxşı qarışdırdı, heç topa qalmadı. Ölçü qabına ayrıca pul verməyim pis oldu.",az,mixed,negative,positive,,,mixed
+test-024,"Qaytarmaq üçün göndərdiyim şəkli əlavə sənədsiz qəbul etdilər, ona sevindim. Pul isə karta yox, mağaza balansına qayıtdı və oradan çıxarmaq olmur.",az,mixed,,,,mixed,mixed
+test-025,I can actually read the numbers on this alarm clock from the doorway. Exactly what I needed.,en,positive,,positive,,,positive
+test-026,"The outlet price was the same online as on the shelf, so I could order from home and save myself the trip.",en,positive,positive,,,,positive
+test-027,They refunded the unused class pass after I moved. I thought I'd have to argue for it.,en,positive,,,,positive,positive
+test-028,The bakery spelled my daughter's name right and left room for the candles like I asked. The cake went down a treat.,en,positive,,positive,,positive,positive
+test-029,Being able to pick an evening slot meant I didn't need to take time off work.,en,positive,,,,positive,positive
+test-030,"The sale ended while I was still checking out, but the shop honored the price in my cart. I appreciated that.",en,positive,positive,,,,positive
+test-031,The invoice lists tax on a separate line.,en,neutral,neutral,,,,neutral
+test-032,I picked the option to put both items in one shipment.,en,neutral,,,neutral,,neutral
+test-033,I ordered the left-handed version.,en,neutral,,neutral,,,neutral
+test-034,The returns form is under Order History.,en,neutral,,,,neutral,neutral
+test-035,There's a paper pattern in the kit. The thread is sold separately.,en,neutral,,neutral,,,neutral
+test-036,I paid in store with a gift card.,en,neutral,,,,,neutral
+test-037,The repair quote included a bench fee just to look at the mixer. I can't justify paying that much for a diagnosis.,en,negative,negative,,,,negative
+test-038,Love opening a brand-new printer and finding someone else's Wi-Fi settings still on it.,en,negative,,negative,,,negative
+test-039,The driver marked it as handed to me. I watched the van pull away without anyone getting out.,en,negative,,,negative,,negative
+test-040,The video says the speaker works offline. Mine won't even get past setup without an account.,en,negative,,negative,,,negative
+test-041,They refused to exchange the jumper because I'd peeled the shipping label off the bag. The tags were still on it.,en,negative,,,,negative,negative
+test-042,I paid extra for a gift message. The card showed up with their editing notes printed under my name.,en,negative,neutral,,,negative,negative
+test-043,This backpack fits under the plane seat with room to spare. By the end of the flight the dye had rubbed onto my white shirt.,en,mixed,,mixed,,,mixed
+test-044,The installer covered the floor and swept up afterward. The shop never mentioned the extra charge for taking the old washer away.,en,mixed,negative,,,positive,mixed
+test-045,"The fern arrived with every leaf intact, which was a relief. I'm disappointed the decorative pot in the photo wasn't included.",en,mixed,,negative,positive,,mixed
+test-046,Getting the tracking number by text was handy. Making me create an account just to use it seemed a bit much.,en,mixed,,,positive,negative,mixed
+test-047,The guy at the counter found me a spare screw and didn't charge me. The assembly instructions still point to a hole that doesn't exist.,en,mixed,positive,negative,,positive,mixed
+test-048,"The vanilla smells exactly like I'd hoped. The refill costs nearly as much as a new dispenser, which seems silly.",en,mixed,negative,positive,,,mixed
+test-049,"В этих наушниках можно спокойно ехать в метро: музыку слышно, а вагон почти нет.",ru,positive,,positive,,,positive
+test-050,Брала кресло на пробу. В магазине дали посидеть на выставочном образце и не стояли над душой.,ru,positive,,,,positive,positive
+test-051,"Наконец нашла сменную щётку поштучно. В других местах только комплектом, а тут одной за 190 рублей обошлась.",ru,positive,positive,,,,positive
+test-052,Коврик даже на мокрой плитке никуда не ползёт. Для ванной самое то.,ru,positive,,positive,,,positive
+test-053,Вещи для переезда привезли в коробках с номерами комнат. Разбирать было в разы проще.,ru,positive,,,positive,,positive
+test-054,После покупки прислали короткое видео именно для моей версии кофеварки. С первого раза всё настроила.,ru,positive,,,,positive,positive
+test-055,Диаметр термоса по дну — 7 см.,ru,neutral,,neutral,,,neutral
+test-056,Накладная лежала в кармане снаружи коробки.,ru,neutral,,,neutral,,neutral
+test-057,В корзине можно выбрать оплату при получении.,ru,neutral,,,,,neutral
+test-058,Вещи с разных складов оформили двумя отправлениями.,ru,neutral,,,neutral,,neutral
+test-059,Записался на сборку через личный кабинет.,ru,neutral,,,,neutral,neutral
+test-060,У меня версия с европейской вилкой.,ru,neutral,,neutral,,,neutral
+test-061,"Заморозку привезли в обычном пакете. Всё мягкое и тёплое, пришлось выбросить.",ru,negative,,negative,negative,,negative
+test-062,"У настольной лампы сенсор уже через десять минут такой горячий, что трогать неприятно.",ru,negative,,negative,,,negative
+test-063,"Удобно придумали: подписку можно отменить только по телефону, а номер на странице не работает.",ru,negative,,,,negative,negative
+test-064,Мастер пришёл без деталей и сразу предложил купить новую машинку. За такой выезд ещё и счёт выставили.,ru,negative,negative,,,negative,negative
+test-065,"В карточке было написано «натуральная кожа». Дома прочитала на этикетке, что это кожзам. Обидно.",ru,negative,,negative,,,negative
+test-066,"Притащил велосипед на выкуп, а в магазине сказали, что акция только для онлайн-заказов. В объявлении про это ни слова.",ru,negative,,,,negative,negative
+test-067,"Чехол не скользит в руках, это плюс. С ним телефон не заряжается на моей беспроводной подставке.",ru,mixed,,mixed,,,mixed
+test-068,"Забрать заказ в воскресенье было удобно. Вот только терминал не дал сдачу, пришлось искать сотрудника.",ru,mixed,,,positive,negative,mixed
+test-069,"Пошли навстречу и собрали букет без лилий. Про доплату за замену цветов сказали, когда я уже за ним приехала.",ru,mixed,negative,,,positive,mixed
+test-070,"Цену с витрины за весь набор сохранили и на кассе, это порадовало. Сами ключи с таким люфтом, что для работы не годятся.",ru,mixed,positive,negative,,,mixed
+test-071,"Цвет дивана точно как на образце, очень нравится. Один угол продавили при разгрузке.",ru,mixed,,mixed,negative,,mixed
+test-072,"На запрос о гарантии ответили в тот же день. Прислали ссылку на общие правила, а про мой случай так ничего и не сказали.",ru,mixed,,,,mixed,mixed

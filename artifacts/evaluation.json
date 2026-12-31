@@ -1,43 +1,46 @@
 {
-  "split": "dev",
-  "dataset": "dev_labeled.csv",
-  "n_reviews": 48,
-  "llm_requested": false,
+  "split": "test",
+  "dataset": "test_labeled.csv",
+  "n_reviews": 72,
   "auto_language": {
     "accuracy": 1.0,
     "undetermined": 0,
     "by_language": {
       "az": {
-        "n": 16,
-        "correct": 16,
+        "n": 24,
+        "correct": 24,
         "undetermined": 0,
         "accuracy": 1.0
       },
       "en": {
-        "n": 16,
-        "correct": 16,
+        "n": 24,
+        "correct": 24,
         "undetermined": 0,
         "accuracy": 1.0
       },
       "ru": {
-        "n": 16,
-        "correct": 16,
+        "n": 24,
+        "correct": 24,
         "undetermined": 0,
         "accuracy": 1.0
       }
     }
   },
+  "llm_requested": true,
+  "llm_delay_seconds": 8.0,
   "models": {
     "classic": {
-      "n": 48,
+      "n": 72,
       "gold_label_counts": {
-        "positive": 12,
-        "neutral": 12,
-        "negative": 12,
-        "mixed": 12
+        "positive": 18,
+        "neutral": 18,
+        "negative": 18,
+        "mixed": 18
       },
-      "macro_f1": 0.4195075757575757,
-      "raw_macro_f1": 0.52311939268461,
+      "macro_f1": 0.12779973649538867,
+      "raw_macro_f1": 0.20918397590932802,
+      "overall_accuracy": 0.18055555555555555,
+      "raw_accuracy": 0.2638888888888889,
       "confusion_matrix": {
         "gold_rows": [
           "positive",
@@ -56,50 +59,50 @@
         "counts": [
           [
             1,
-            7,
+            12,
+            0,
+            3,
             2,
-            1,
-            1,
             0
           ],
           [
-            0,
+            2,
             11,
             0,
             0,
-            1,
-            0
-          ],
-          [
-            2,
-            1,
-            2,
-            2,
             5,
             0
           ],
           [
             1,
-            2,
+            13,
             0,
-            7,
-            2,
+            1,
+            3,
+            0
+          ],
+          [
+            0,
+            12,
+            1,
+            1,
+            4,
             0
           ]
         ]
       },
-      "coverage": 0.8125,
-      "accepted_accuracy": 0.5384615384615384,
+      "coverage": 0.8055555555555556,
+      "accepted_accuracy": 0.22413793103448276,
       "uncertainty_reasons": {
-        "low_confidence": 9
+        "low_confidence": 14
       },
-      "aspect_detection_f1": 0.9824561403508771,
-      "aspect_sentiment_macro_f1": 0.762971342383107,
-      "matched_aspect_sentiment_accuracy": 0.7678571428571429,
-      "gold_aspect_mentions": 57,
-      "predicted_aspect_mentions": 57,
-      "median_latency_ms": 0.8149500063154846,
-      "p95_latency_ms": 1.471185008995235,
+      "aspect_detection_f1": 0.21782178217821782,
+      "aspect_sentiment_macro_f1": 0.03333333333333333,
+      "matched_aspect_sentiment_accuracy": 0.18181818181818182,
+      "gold_aspect_mentions": 87,
+      "predicted_aspect_mentions": 14,
+      "median_latency_ms": 0.9761000401340425,
+      "p95_latency_ms": 1.791115029482171,
       "threshold": 0.2841,
       "model_id": "char-tfidf-logistic-regression",
       "cost": {
@@ -107,23 +110,29 @@
         "output_tokens": 0,
         "api_attempts": 0,
         "attempts_with_usage": 0,
+        "rate_limited_attempts": 0,
+        "billing_basis": "no_api_calls",
         "input_usd_per_million": null,
         "output_usd_per_million": null,
         "observed_usage_cost_usd": 0.0,
         "usd_per_review": 0.0,
-        "usd_per_1000_reviews": 0.0
+        "usd_per_1000_reviews": 0.0,
+        "paid_equivalent": null
       },
+      "missing_predictions": 0,
       "by_language": {
         "az": {
-          "n": 16,
+          "n": 24,
           "gold_label_counts": {
-            "positive": 4,
-            "neutral": 4,
-            "negative": 4,
-            "mixed": 4
+            "positive": 6,
+            "neutral": 6,
+            "negative": 6,
+            "mixed": 6
           },
-          "macro_f1": 0.5166666666666666,
-          "raw_macro_f1": 0.6190476190476191,
+          "macro_f1": 0.08,
+          "raw_macro_f1": 0.2764285714285714,
+          "overall_accuracy": 0.16666666666666666,
+          "raw_accuracy": 0.2916666666666667,
           "confusion_matrix": {
             "gold_rows": [
               "positive",
@@ -141,15 +150,15 @@
             ],
             "counts": [
               [
-                1,
-                3,
+                0,
+                6,
                 0,
                 0,
                 0,
                 0
               ],
               [
-                0,
+                2,
                 4,
                 0,
                 0,
@@ -157,46 +166,48 @@
                 0
               ],
               [
-                1,
+                0,
+                5,
+                0,
                 0,
                 1,
-                0,
-                2,
                 0
               ],
               [
                 0,
-                1,
+                4,
+                0,
                 0,
                 2,
-                1,
                 0
               ]
             ]
           },
-          "coverage": 0.8125,
-          "accepted_accuracy": 0.6153846153846154,
+          "coverage": 0.875,
+          "accepted_accuracy": 0.19047619047619047,
           "uncertainty_reasons": {
             "low_confidence": 3
           },
-          "aspect_detection_f1": 0.9743589743589743,
-          "aspect_sentiment_macro_f1": 0.5901515151515152,
-          "matched_aspect_sentiment_accuracy": 0.7894736842105263,
-          "gold_aspect_mentions": 19,
-          "predicted_aspect_mentions": 20,
-          "median_latency_ms": 0.8465500141028315,
-          "p95_latency_ms": 1.3031250127824023
+          "aspect_detection_f1": 0.13333333333333333,
+          "aspect_sentiment_macro_f1": 0.0,
+          "matched_aspect_sentiment_accuracy": 0.0,
+          "gold_aspect_mentions": 27,
+          "predicted_aspect_mentions": 3,
+          "median_latency_ms": 1.175850018626079,
+          "p95_latency_ms": 1.8103849986800924
         },
         "en": {
-          "n": 16,
+          "n": 24,
           "gold_label_counts": {
-            "positive": 4,
-            "neutral": 4,
-            "negative": 4,
-            "mixed": 4
+            "positive": 6,
+            "neutral": 6,
+            "negative": 6,
+            "mixed": 6
           },
-          "macro_f1": 0.26785714285714285,
-          "raw_macro_f1": 0.3678571428571429,
+          "macro_f1": 0.1642512077294686,
+          "raw_macro_f1": 0.2,
+          "overall_accuracy": 0.25,
+          "raw_accuracy": 0.2916666666666667,
           "confusion_matrix": {
             "gold_rows": [
               "positive",
@@ -215,130 +226,475 @@
             "counts": [
               [
                 0,
-                4,
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                4,
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                1,
+                3,
                 0,
                 2,
                 1,
                 0
               ],
               [
+                0,
+                5,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                5,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                4,
+                0,
                 1,
                 1,
+                0
+              ]
+            ]
+          },
+          "coverage": 0.8333333333333334,
+          "accepted_accuracy": 0.3,
+          "uncertainty_reasons": {
+            "low_confidence": 4
+          },
+          "aspect_detection_f1": 0.21621621621621623,
+          "aspect_sentiment_macro_f1": 0.041666666666666664,
+          "matched_aspect_sentiment_accuracy": 0.25,
+          "gold_aspect_mentions": 31,
+          "predicted_aspect_mentions": 6,
+          "median_latency_ms": 0.8871500031091273,
+          "p95_latency_ms": 1.4539099822286514
+        },
+        "ru": {
+          "n": 24,
+          "gold_label_counts": {
+            "positive": 6,
+            "neutral": 6,
+            "negative": 6,
+            "mixed": 6
+          },
+          "macro_f1": 0.11805555555555555,
+          "raw_macro_f1": 0.14523809523809522,
+          "overall_accuracy": 0.125,
+          "raw_accuracy": 0.20833333333333334,
+          "confusion_matrix": {
+            "gold_rows": [
+              "positive",
+              "neutral",
+              "negative",
+              "mixed"
+            ],
+            "prediction_columns": [
+              "positive",
+              "neutral",
+              "negative",
+              "mixed",
+              "uncertain",
+              "missing"
+            ],
+            "counts": [
+              [
+                1,
+                3,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
                 0,
                 2,
+                0,
+                0,
+                4,
+                0
+              ],
+              [
+                1,
+                3,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                4,
+                1,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "coverage": 0.7083333333333334,
+          "accepted_accuracy": 0.17647058823529413,
+          "uncertainty_reasons": {
+            "low_confidence": 7
+          },
+          "aspect_detection_f1": 0.29411764705882354,
+          "aspect_sentiment_macro_f1": 0.05,
+          "matched_aspect_sentiment_accuracy": 0.2,
+          "gold_aspect_mentions": 29,
+          "predicted_aspect_mentions": 5,
+          "median_latency_ms": 0.9339499811176211,
+          "p95_latency_ms": 1.5332900220528243
+        }
+      }
+    },
+    "llm": {
+      "n": 72,
+      "gold_label_counts": {
+        "positive": 18,
+        "neutral": 18,
+        "negative": 18,
+        "mixed": 18
+      },
+      "macro_f1": 0.9335264408793821,
+      "raw_macro_f1": 0.9722222222222223,
+      "overall_accuracy": 0.9027777777777778,
+      "raw_accuracy": 0.9722222222222222,
+      "confusion_matrix": {
+        "gold_rows": [
+          "positive",
+          "neutral",
+          "negative",
+          "mixed"
+        ],
+        "prediction_columns": [
+          "positive",
+          "neutral",
+          "negative",
+          "mixed",
+          "uncertain",
+          "missing"
+        ],
+        "counts": [
+          [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            17,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            14,
+            3,
+            0
+          ]
+        ]
+      },
+      "coverage": 0.9305555555555556,
+      "accepted_accuracy": 0.9701492537313433,
+      "uncertainty_reasons": {
+        "low_confidence": 5
+      },
+      "aspect_detection_f1": 0.8452380952380952,
+      "aspect_sentiment_macro_f1": 0.7037268204432384,
+      "matched_aspect_sentiment_accuracy": 0.9154929577464789,
+      "gold_aspect_mentions": 87,
+      "predicted_aspect_mentions": 81,
+      "median_latency_ms": 694.9546999821905,
+      "p95_latency_ms": 2844.471829992838,
+      "threshold": 0.9,
+      "model_id": "gemini-3.5-flash-lite",
+      "cost": {
+        "input_tokens": 32639,
+        "output_tokens": 5625,
+        "api_attempts": 80,
+        "attempts_with_usage": 80,
+        "rate_limited_attempts": 0,
+        "billing_basis": "configured_tier_rates",
+        "input_usd_per_million": 0.0,
+        "output_usd_per_million": 0.0,
+        "observed_usage_cost_usd": 0.0,
+        "usd_per_review": 0.0,
+        "usd_per_1000_reviews": 0.0,
+        "paid_equivalent": {
+          "input_usd_per_million": 0.3,
+          "output_usd_per_million": 2.5,
+          "observed_usage_cost_usd": 0.023854199999999996,
+          "usd_per_review": 0.00033130833333333326,
+          "usd_per_1000_reviews": 0.33130833333333326
+        }
+      },
+      "missing_predictions": 0,
+      "by_language": {
+        "az": {
+          "n": 24,
+          "gold_label_counts": {
+            "positive": 6,
+            "neutral": 6,
+            "negative": 6,
+            "mixed": 6
+          },
+          "macro_f1": 0.9090909090909092,
+          "raw_macro_f1": 0.9580419580419581,
+          "overall_accuracy": 0.875,
+          "raw_accuracy": 0.9583333333333334,
+          "confusion_matrix": {
+            "gold_rows": [
+              "positive",
+              "neutral",
+              "negative",
+              "mixed"
+            ],
+            "prediction_columns": [
+              "positive",
+              "neutral",
+              "negative",
+              "mixed",
+              "uncertain",
+              "missing"
+            ],
+            "counts": [
+              [
+                6,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                4,
+                2,
+                0
+              ]
+            ]
+          },
+          "coverage": 0.9166666666666666,
+          "accepted_accuracy": 0.9545454545454546,
+          "uncertainty_reasons": {
+            "low_confidence": 2
+          },
+          "aspect_detection_f1": 0.8363636363636363,
+          "aspect_sentiment_macro_f1": 0.6734848484848486,
+          "matched_aspect_sentiment_accuracy": 0.8695652173913043,
+          "gold_aspect_mentions": 27,
+          "predicted_aspect_mentions": 28,
+          "median_latency_ms": 883.0667000147514,
+          "p95_latency_ms": 4608.604139994711
+        },
+        "en": {
+          "n": 24,
+          "gold_label_counts": {
+            "positive": 6,
+            "neutral": 6,
+            "negative": 6,
+            "mixed": 6
+          },
+          "macro_f1": 0.9080419580419581,
+          "raw_macro_f1": 0.9580419580419581,
+          "overall_accuracy": 0.875,
+          "raw_accuracy": 0.9583333333333334,
+          "confusion_matrix": {
+            "gold_rows": [
+              "positive",
+              "neutral",
+              "negative",
+              "mixed"
+            ],
+            "prediction_columns": [
+              "positive",
+              "neutral",
+              "negative",
+              "mixed",
+              "uncertain",
+              "missing"
+            ],
+            "counts": [
+              [
+                6,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                5,
                 0,
                 0
               ]
             ]
           },
-          "coverage": 0.9375,
-          "accepted_accuracy": 0.4,
+          "coverage": 0.9166666666666666,
+          "accepted_accuracy": 0.9545454545454546,
+          "uncertainty_reasons": {
+            "low_confidence": 2
+          },
+          "aspect_detection_f1": 0.8070175438596491,
+          "aspect_sentiment_macro_f1": 0.5223913043478261,
+          "matched_aspect_sentiment_accuracy": 0.9130434782608695,
+          "gold_aspect_mentions": 31,
+          "predicted_aspect_mentions": 26,
+          "median_latency_ms": 628.6348499706946,
+          "p95_latency_ms": 1352.8945049998572
+        },
+        "ru": {
+          "n": 24,
+          "gold_label_counts": {
+            "positive": 6,
+            "neutral": 6,
+            "negative": 6,
+            "mixed": 6
+          },
+          "macro_f1": 0.9772727272727273,
+          "raw_macro_f1": 1.0,
+          "overall_accuracy": 0.9583333333333334,
+          "raw_accuracy": 1.0,
+          "confusion_matrix": {
+            "gold_rows": [
+              "positive",
+              "neutral",
+              "negative",
+              "mixed"
+            ],
+            "prediction_columns": [
+              "positive",
+              "neutral",
+              "negative",
+              "mixed",
+              "uncertain",
+              "missing"
+            ],
+            "counts": [
+              [
+                6,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                5,
+                1,
+                0
+              ]
+            ]
+          },
+          "coverage": 0.9583333333333334,
+          "accepted_accuracy": 1.0,
           "uncertainty_reasons": {
             "low_confidence": 1
           },
-          "aspect_detection_f1": 0.972972972972973,
-          "aspect_sentiment_macro_f1": 0.8068181818181819,
-          "matched_aspect_sentiment_accuracy": 0.7777777777777778,
-          "gold_aspect_mentions": 19,
-          "predicted_aspect_mentions": 18,
-          "median_latency_ms": 0.7760500011499971,
-          "p95_latency_ms": 1.515799987828359
-        },
-        "ru": {
-          "n": 16,
-          "gold_label_counts": {
-            "positive": 4,
-            "neutral": 4,
-            "negative": 4,
-            "mixed": 4
-          },
-          "macro_f1": 0.4732142857142857,
-          "raw_macro_f1": 0.5763888888888888,
-          "confusion_matrix": {
-            "gold_rows": [
-              "positive",
-              "neutral",
-              "negative",
-              "mixed"
-            ],
-            "prediction_columns": [
-              "positive",
-              "neutral",
-              "negative",
-              "mixed",
-              "uncertain",
-              "missing"
-            ],
-            "counts": [
-              [
-                0,
-                0,
-                2,
-                1,
-                1,
-                0
-              ],
-              [
-                0,
-                3,
-                0,
-                0,
-                1,
-                0
-              ],
-              [
-                1,
-                0,
-                1,
-                0,
-                2,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                3,
-                1,
-                0
-              ]
-            ]
-          },
-          "coverage": 0.6875,
-          "accepted_accuracy": 0.6363636363636364,
-          "uncertainty_reasons": {
-            "low_confidence": 5
-          },
-          "aspect_detection_f1": 1.0,
-          "aspect_sentiment_macro_f1": 0.7939976689976691,
-          "matched_aspect_sentiment_accuracy": 0.7368421052631579,
-          "gold_aspect_mentions": 19,
-          "predicted_aspect_mentions": 19,
-          "median_latency_ms": 0.7265000022016466,
-          "p95_latency_ms": 1.5134250279515982
+          "aspect_detection_f1": 0.8928571428571429,
+          "aspect_sentiment_macro_f1": 0.7891304347826087,
+          "matched_aspect_sentiment_accuracy": 0.96,
+          "gold_aspect_mentions": 29,
+          "predicted_aspect_mentions": 27,
+          "median_latency_ms": 684.7841999842785,
+          "p95_latency_ms": 2278.9003699552263
         }
-      },
-      "development_threshold_choice": {
-        "threshold": 0.2841171308285517,
-        "coverage": 0.8125,
-        "accepted_accuracy": 0.5384615384615384
       }
     }
+  },
+  "llm_retry_runs": [
+    {
+      "rows": 1,
+      "delay_seconds": 15.0
+    },
+    {
+      "rows": 1,
+      "delay_seconds": 15.0
+    }
+  ],
+  "llm_calibration": {
+    "split": "dev",
+    "dataset": "dev_labeled.csv",
+    "n_reviews": 48,
+    "threshold": 0.9,
+    "coverage": 1.0,
+    "accepted_accuracy": 1.0
+  },
+  "llm_evidence_repair": {
+    "review_id": "test-012",
+    "method": "Restore one dropped internal letter only when the verbatim source excerpt is unique.",
+    "classifications_changed": false
   }
 }

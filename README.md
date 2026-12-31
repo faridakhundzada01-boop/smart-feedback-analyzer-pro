@@ -1,6 +1,10 @@
 # Smart Feedback Analyzer Pro
 
-Analyze customer reviews in Azerbaijani, English, and Russian. Each result contains an overall sentiment, the mentioned aspects with individual sentiment labels and short evidence quotes, and an uncertainty flag. The dashboard handles single reviews and CSV files. The evaluation script compares a local classifier with an LLM API.
+[Public GitHub repository](https://github.com/faridakhundzada01-boop/smart-feedback-analyzer-pro) · [HTML demo source](docs/index.html)
+
+The static demo shows saved predictions and lets you switch among Azerbaijani, English, and Russian reviews. For live scoring, run FastAPI and Streamlit locally using the instructions below.
+
+Analyze customer reviews in Azerbaijani, English, and Russian. For each review, see the overall sentiment, which aspects were mentioned, and a short quote for each aspect. The dashboard supports single reviews and CSV uploads. See the [submission checklist](SUBMISSION.md) for hosting and form requirements.
 
 ## Run locally
 
@@ -54,9 +58,9 @@ Batch accepts up to 2,000 rows and 12 MiB. It accepts quoted multiline reviews a
 
 **Model A** normalizes Unicode and spacing while preserving Azerbaijani and Cyrillic letters. It feeds character 2–5-gram TF-IDF features into class-balanced logistic regression. A separate clause and keyword rule finds aspects, extracts evidence, and handles a small set of negation and sarcasm cues. Opposing aspect tones can override the overall classifier's label to `mixed`. Confidence is the classifier's probability for the label returned, including after a rule override. This probability comes from synthetic training data and has not been calibrated against real customer reviews.
 
-**Model B** requests JSON and validates it against the same Pydantic types used in the API. Evidence must appear verbatim in the review. Invalid data gets one retry. The API reports missing configuration, rate limits, transport failures, and invalid output separately. The LLM supplies its own confidence score for the overall label.
+**Model B** requests JSON and validates it against the same Pydantic types used in the API. Evidence must appear verbatim in the review. A long quote with one dropped internal letter can be restored when the source excerpt matches uniquely. Other invalid output gets one retry. The LLM supplies its own confidence score for the overall label.
 
-A low score sets `uncertain` and retains the proposed label and evidence for review. If analysis produces no valid prediction, the label and confidence are empty. The classic cutoff was selected on development data by taking the highest threshold that retained at least 80% of those reviews, then rounding down to four decimal places. Model B has a provisional default of 0.65 until its provider is evaluated on the development split.
+A low score sets `uncertain` and retains the proposed label and evidence for review. If analysis produces no valid prediction, the label and confidence are empty. We selected both cutoffs by taking the highest threshold that retained at least 80% of development reviews. Model A uses 0.2841 after rounding down. Gemini 3.5 Flash-Lite used 0.90, retaining all 48 development reviews after two provider errors were retried. No held-out labels were used to select either cutoff.
 
 ## Reproduce evaluation
 
@@ -69,42 +73,63 @@ The test command checks the CSV before making API calls. You can also run `pytho
 
 LLM evaluation runs sequentially. `--delay-seconds` adds a pause between LLM reviews and defaults to 0. HTTP 429 responses can trigger up to two retries per review, honoring `Retry-After` within the default 60-second total wait budget. A provider asking for a longer wait produces a `rate_limited` row and evaluation continues. Adjust the pause to your quota. If the daily limit has been exhausted, wait for the reset before running again.
 
-The report uses the labeled language for the comparison and checks auto detection separately. It reports overall and per-language macro-F1, confusion counts, aspect F1, coverage, and median/p95 latency. In primary macro-F1, uncertainty and missing answers count as missed predictions. Raw macro-F1 includes low-confidence labels. Retry wait counts toward review latency. The pause between reviews is excluded.
+The report uses the labeled language for the comparison and checks auto detection separately. It reports overall and per-language macro-F1, accuracy, confusion counts, aspect F1, coverage, and median/p95 latency. In the primary macro-F1 and accuracy, uncertainty and missing answers count as missed predictions. Raw scores include low-confidence labels. Retry wait counts toward review latency. The pause between reviews is excluded.
 
 The cost columns distinguish the charge implied by the configured tier from the paid equivalent. Both use observed input and output token counts, including inference retries that report usage. Rejected 429 requests are counted separately. A confirmed zero-rate run shows `$0.00`; this comes from the configured tier, since the endpoint supplies no billing receipt. Paid totals are unavailable when rates or usage are incomplete.
 
-### Recorded development run
+### Held-out results
+
+Both models returned valid predictions for all 72 signed-off reviews. The Google Gemini endpoint returned HTTP 404 for the original `gemini-2.5-flash` model choice. The project owner approved Gemini 3.5 Flash-Lite for this evaluation. [Google’s model notice](https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash)
 
 | Metric | Model A | Model B |
-|---|---:|---|
-| Labeled development reviews | 48 | Awaiting live run |
-| Overall macro-F1 | 0.420 | Unavailable |
-| Raw overall macro-F1 | 0.523 | Unavailable |
-| Aspect detection F1 | 0.982 | Unavailable |
-| Aspect sentiment macro-F1 | 0.763 | Unavailable |
-| Coverage | 81.25% | Unavailable |
-| Median / p95 latency | 0.815 / 1.471 ms | Unavailable |
-| API cost per 1,000 reviews | $0.00 | Unavailable |
+|---|---:|---:|
+| Provider and model | Local character TF-IDF + logistic regression | Google Gemini, `gemini-3.5-flash-lite` |
+| Valid predictions | 72 / 72 | 72 / 72 |
+| Overall macro-F1 | 0.1278 | 0.9335 |
+| Raw overall macro-F1 | 0.2092 | 0.9722 |
+| Overall accuracy | 18.06% | 90.28% |
+| Raw overall accuracy | 26.39% | 97.22% |
+| Coverage | 80.56% | 93.06% |
+| Aspect detection F1 | 0.2178 | 0.8452 |
+| Aspect sentiment macro-F1 | 0.0333 | 0.7037 |
+| Matched aspect sentiment accuracy | 18.18% | 91.55% |
+| Median / p95 latency | 0.976 / 1.791 ms | 694.955 / 2844.472 ms |
+| Configured-tier API cost per 1,000 reviews | $0.00 | $0.00 |
+| Estimated paid API equivalent per 1,000 reviews | N/A | $0.3313 |
 
-These figures come from the saved [evaluation](artifacts/evaluation.json) and [row-level predictions](artifacts/predictions.csv) for `split: dev`. Model A uses local compute. The held-out run and live Model B comparison are pending. See [ten observed development errors](artifacts/error_analysis_10.md).
+| Language | Model | Reviews | Macro-F1 | Accuracy | Coverage | Aspect detection F1 | Aspect sentiment F1 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Azerbaijani (`az`) | A | 24 | 0.0800 | 16.67% | 87.50% | 0.1333 | 0.0000 |
+| Azerbaijani (`az`) | B | 24 | 0.9091 | 87.50% | 91.67% | 0.8364 | 0.6735 |
+| English (`en`) | A | 24 | 0.1643 | 25.00% | 83.33% | 0.2162 | 0.0417 |
+| English (`en`) | B | 24 | 0.9080 | 87.50% | 91.67% | 0.8070 | 0.5224 |
+| Russian (`ru`) | A | 24 | 0.1181 | 12.50% | 70.83% | 0.2941 | 0.0500 |
+| Russian (`ru`) | B | 24 | 0.9773 | 95.83% | 95.83% | 0.8929 | 0.7891 |
+
+Gemini reported 32,639 input tokens and 5,625 output tokens. The zero-rate figure uses Google’s published free-tier rates. The paid equivalent applies standard paid text-token rates and is a pricing estimate. [Google Gemini pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
+One review, `test-012`, needed two targeted retry passes because Gemini dropped a letter from an evidence quote. The final pass restored the unique verbatim source span. The model's labels and confidence were preserved. Review latencies include the evaluation attempts recorded for each row. The separate auto-language check identified all 72 reviews correctly.
+
+The [evaluation](artifacts/evaluation.json) and [predictions](artifacts/predictions.csv) above are from the held-out split. Model A's earlier 48-review development run had macro-F1 of 0.420 and raw macro-F1 of 0.523. The drop on held-out reviews illustrates the limits of its training examples. See [ten observed held-out errors](artifacts/error_analysis_10.md).
 
 ### How does sarcasm fool the models?
 
-Words like “wonderful” can look positive even when they introduce a complaint. Model A checks for praise combined with certain lateness expressions. Model B's prompt tells it to interpret the complaint in context. In development reviews `dev-011`, `dev-027`, and `dev-043`, Model A returned negative raw labels with negative delivery aspects. All three fell below the confidence cutoff. The narrow pattern can miss sarcasm without a clear delay cue. Model B's behavior on sarcasm remains to be measured with a live provider.
+Words like “wonderful” can look positive when they introduce a complaint. Model A checks for praise combined with certain lateness expressions. That rule helped on the development delay examples. The local model still missed the held-out printer review `test-038`, where “Love opening” introduces evidence that the item was used. Gemini labeled that review negative, and misread the broken returns QR code in `test-014` as mixed. Its prompt asks it to interpret the situation around a compliment, and those two cases show where that approach worked and where it failed.
 
 ### Which model would I choose?
 
-Use Model A as the current default for local, inexpensive triage. Its development run measured sub-millisecond median analysis without paid API calls, with clear misses on indirect wording and a modest raw macro-F1. Use the frozen test set to decide whether Model B improves accuracy enough to justify its latency and cost. Compare language-specific results and uncertainty coverage alongside the aggregate scores before switching or sending selected reviews to Model B.
+I would choose Model B for sentiment analysis on these reviews. Its held-out overall accuracy was 90.28%, and its median response time was about 695 ms. The estimated paid equivalent was about $0.33 per 1,000 reviews. Model A is useful as a low-latency local fallback, with a 0.976 ms median and no API charge. Its 18.06% accuracy makes it unsuitable for unattended decisions on this test set. For both models, I would route uncertain results to a person and verify performance on production reviews before deployment.
 
 ### How do we keep the test set balanced and independent?
 
-The labeling template reserves 24 reviews per language and six reviews per sentiment within each language. Those numbers are sampling targets. Reviewers assign the actual labels from the text and document the achieved counts. They check ambiguous reviews with a second reader or a blind second pass before viewing predictions. The seed generator keeps training, development, and demo data separate and preserves edits to the manual test file. The final evaluation rejects exact normalized overlaps with those three files. A manual pass checks paraphrases and translations. Train on the training file, tune on the development file, then freeze the configuration and evaluate the manual holdout once.
+The test CSV began as 72 original review drafts. We checked the drafts against training and development for exact matches and close wording, and reviewed the nearest pairs. The project owner manually reviewed and signed off the labels before evaluation. The resulting holdout has 24 reviews per language and six per sentiment within each language. The evaluation rechecked normalized duplicates against the training, development, and demo files. These authored reviews exercise a wider range of wording and scenarios than the training examples. They do not measure performance on a representative production sample.
 
 ## Final run and submission
 
 [Single review with evidence](artifacts/screenshots/single_review.png) · [520-review batch](artifacts/screenshots/batch_comparison.png) · [Model comparison](artifacts/screenshots/model_comparison.png)
 
-Before the final run, use the [72-row template](data/test_labeled.csv) to collect 24 independent reviews per language. Label the text before looking at any predictions. Leave aspect cells blank for absent aspects and aim for six of each overall sentiment per language. Check train, dev, and demo for duplicate reviews, paraphrases, and translations. Review ambiguous cases and freeze the file.
+The batch screenshot shows CSV processing. The model comparison screenshot shows the final held-out results.
+
+The [signed-off 72-row holdout](data/test_labeled.csv) is ready to reuse for reproducibility checks. For a new holdout, label its reviews before looking at any predictions. Leave absent aspects blank, check for paraphrases and translations across splits, and freeze the file before evaluation.
 
 Create an empty public GitHub repo and set its URL as `origin` once with `git remote add origin` followed by your repository URL. After entering your provider settings and finishing manual labels, run:
 
@@ -117,4 +142,6 @@ git push -u origin HEAD:main
 
 Between the first and second commands, read `development_threshold_choice.threshold` from `.cache/llm-dev/evaluation.json` and set `LLM_CONFIDENCE_THRESHOLD` in `.env`. If the recommendation is absent or the provider returns missing predictions, resolve the quota or configuration issue on development data first. Eight seconds is a starting pause. Adjust it to the quota for your account.
 
-Before committing, confirm `artifacts/evaluation.json` says `split: test` and contains both models' held-out results. Inspect missing predictions before reporting scores, update the results table and [error analysis](artifacts/error_analysis_10.md) from that run, and refresh the comparison screenshot. Review `git diff` for accidental personal information. Verify the public repo and hosted demo from a clean session, then submit both links through the [official form](https://forms.gle/aVp1Zv1YsJ14sAgd7).
+To reproduce the Gemini run, set `LLM_MODEL=gemini-3.5-flash-lite` in the current shell or your local environment. The published text-token rates used for the estimate are $0.30 input and $2.50 output per million tokens. [Google Gemini pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
+
+Before committing, check the report, review `git diff`, and verify the public repo and hosted demo from a signed-out session. Put the demo URL in this README and submit the public repo link through the [official form](https://forms.gle/aVp1Zv1YsJ14sAgd7).

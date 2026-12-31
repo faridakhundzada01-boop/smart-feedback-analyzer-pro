@@ -123,7 +123,7 @@ def training_rows():
 
 
 def write_rows(path, fields, rows, prefix):
-    with path.open("w", encoding="utf-8", newline="") as handle:
+    with path.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         count = 0

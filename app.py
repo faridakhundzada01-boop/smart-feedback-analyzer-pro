@@ -43,7 +43,8 @@ def request(path, *, method="GET", timeout=10, **kwargs):
 
 
 def language_select(key):
-    return st.selectbox("Language", LANGUAGES, format_func=LANGUAGES.get, key=key)
+    return st.selectbox("Review language", LANGUAGES, format_func=LANGUAGES.get, key=key,
+                        help="Choose a language directly if a short or mixed-language review is hard to detect.")
 
 
 def model_select(key):
@@ -54,10 +55,11 @@ def display_review(result):
     if result["overall"] is not None:
         tone, confidence, timing = st.columns(3)
         tone.metric("Sentiment", result["overall"].title())
-        confidence.metric("Confidence", f"{result['confidence']:.0%}")
+        confidence.metric("Model confidence", f"{result['confidence']:.1%}",
+                          help="The models produce different kinds of scores. Use the uncertainty flag to decide when to review a result.")
         timing.metric("Time", f"{result['latency_ms']:.0f} ms")
     if result["uncertain"]:
-        st.warning(MESSAGES[result["uncertain_reason"]])
+        st.warning(MESSAGES.get(result["uncertain_reason"], "This result needs review."))
     if result["lang"] is not None:
         st.caption(f"Language · {LANGUAGES[result['lang']]}")
     if result["aspects"]:
@@ -67,7 +69,7 @@ def display_review(result):
         ])
         st.dataframe(aspects, hide_index=True, width="stretch")
     elif result["overall"] is not None:
-        st.caption("No price, quality, delivery, or service mention was found.")
+        st.caption("No aspect detected. The overall sentiment is still shown above.")
 
 
 def single_review(llm_available):
@@ -180,12 +182,15 @@ def model_comparison():
         return
     split = "Development" if report["split"] == "dev" else "Final test"
     st.caption(f"{split} results · {report['n_reviews']} labeled reviews")
+    st.caption("Macro-F1 counts uncertain predictions as misses. Raw macro-F1 uses their proposed labels.")
     metrics = [
         ("Macro-F1", "macro_f1"),
         ("Raw macro-F1", "raw_macro_f1"),
+        ("Overall accuracy", "overall_accuracy"),
         ("Aspect detection F1", "aspect_detection_f1"),
         ("Aspect sentiment F1", "aspect_sentiment_macro_f1"),
         ("Coverage", "coverage"),
+        ("Evaluation confidence cutoff", "threshold"),
         ("Median latency (ms)", "median_latency_ms"),
         ("p95 latency (ms)", "p95_latency_ms"),
         ("Configured tier per 1,000 reviews (USD)", "usd_per_1000_reviews"),
@@ -205,7 +210,7 @@ def model_comparison():
                     value = score.get(key, cost.get(key))
             row[title] = "Unavailable" if value is None else f"{value:.3f}"
         table.append(row)
-    st.dataframe(pd.DataFrame(table), hide_index=True, width="stretch")
+    st.dataframe(pd.DataFrame(table), hide_index=True, width="stretch", height=430)
     coverage = []
     for model, score in report["models"].items():
         for lang, result in score["by_language"].items():
@@ -223,7 +228,7 @@ def model_comparison():
 def main():
     st.set_page_config(page_title="Smart Feedback Analyzer Pro", layout="wide")
     st.title("Smart Feedback Analyzer Pro")
-    st.caption("Analyze customer feedback across price, quality, delivery, and service.")
+    st.caption("Find what customers liked or disliked about price, quality, delivery, and service.")
     health = request("/health")
     llm_available = bool(health and health["models"]["llm"])
     if health and not llm_available:

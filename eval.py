@@ -102,6 +102,8 @@ def score_rows(rows: list[dict]) -> dict:
         "gold_label_counts": {label: gold.count(label) for label in SENTIMENTS},
         "macro_f1": score_sentiment(gold, decision),
         "raw_macro_f1": score_sentiment(gold, raw),
+        "overall_accuracy": sum(actual == guess for actual, guess in zip(gold, decision)) / len(rows),
+        "raw_accuracy": sum(actual == guess for actual, guess in zip(gold, raw)) / len(rows),
         "confusion_matrix": {"gold_rows": list(SENTIMENTS), "prediction_columns": columns, "counts": matrix},
         "coverage": len(accepted) / len(rows),
         "accepted_accuracy": sum(actual == guess for actual, guess in accepted) / len(accepted) if accepted else None,

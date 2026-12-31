@@ -29,6 +29,8 @@ def test_abstentions_remain_in_denominator():
     score = score_rows(rows)
     assert score["macro_f1"] == 0.5
     assert score["raw_macro_f1"] == 0.75
+    assert score["overall_accuracy"] == 0.5
+    assert score["raw_accuracy"] == 0.75
     assert score["coverage"] == 0.5
     assert score["confusion_matrix"]["counts"] == [
         [1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1],

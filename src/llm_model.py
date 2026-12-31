@@ -1,6 +1,7 @@
 import json
 import math
 import os
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -125,6 +126,20 @@ def unique_json_object(pairs: list[tuple]) -> dict:
     return result
 
 
+def restore_evidence_letter(quote: str, text: str) -> str:
+    """Anchor a long excerpt with one dropped internal letter back to the source."""
+    if quote in text or not 20 <= len(quote) < 160:
+        return quote
+    matches = set()
+    for index in range(1, len(quote)):
+        if quote[index - 1].isalpha() and quote[index].isalpha():
+            pattern = re.escape(quote[:index]) + r"[^\W\d_]" + re.escape(quote[index:])
+            matches.update(match.group() for match in re.finditer(pattern, text))
+            if len(matches) > 1:
+                return quote
+    return next(iter(matches), quote)
+
+
 class LLMModel:
     def __init__(
         self, complete: Callable[[list[dict[str, str]]], Completion] | None, *,
@@ -182,6 +197,8 @@ class LLMModel:
                     continue
                 data = json.loads(completion.content, object_pairs_hook=unique_json_object)
                 prediction = ModelPrediction.model_validate(data)
+                for item in prediction.aspects:
+                    item.evidence = restore_evidence_letter(item.evidence, text)
                 validate_aspects(prediction.aspects, text)
             except (ValidationError, ValueError, RecursionError):
                 continue
