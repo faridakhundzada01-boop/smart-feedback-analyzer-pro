@@ -34,3 +34,4 @@
 - Test CSV-si hələ doldurulmayıb. Canlı LLM açarı mövcud deyil; provayder davranışı idarə olunan HTTP testləri ilə yoxlanılıb.
 - Stage 3 tamamlanıb: qiymətləndirmə və pytest testləri hazırdır. `artifacts/evaluation.json` və `artifacts/predictions.csv` 48 inkişaf rəyi üzrə həqiqi klassik model nəticələrini saxlayır. Bunlar yekun test nəticələri deyil. Klassik etimad həddi inkişaf dəstində seçilib; LLM həddi canlı inkişaf ölçməsini gözləyir.
 - Stage 4 tamamlanıb: FastAPI və Streamlit hazırdır. Pytest-də 42 test keçib. Brauzerdə 520 rəylik CSV işlənib, həm JSON, həm CSV nəticələrinin sətir sayı və sırası yoxlanılıb.
+- Stage 5 tamamlanıb: README, 10 həqiqi inkişaf xətasının təhlili və üç ekran görüntüsü saxlanılıb. İki modelli ölçmə axını və token xərc hesabı yerli sınaq provayderi ilə yoxlanılıb. Yekun nəticələr əl ilə etiketlənmiş test dəstini və canlı LLM konfiqurasiyasını gözləyir. GitHub-a yayımlama, demo hostinqi və rəsmi təqdimat edilməyib.
